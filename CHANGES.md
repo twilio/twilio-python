@@ -3,6 +3,149 @@ twilio-python Changelog
 
 Here you can see the full list of changes between each twilio-python release.
 
+[2026-12-03] Version 9.14.0
+---------------------------
+**Twiml**
+- Add `callerDisplayName` attribute to `<Dial>` verb for SIP From display name
+- Add support for `<Failover>` noun with `<Language>` children under `<ConversationRelay>`, and `turnMinSilence` attribute to `<ConversationRelay>`
+
+**Accounts**
+- Update SMS Pumping Protection API `ProtectionMode` values to `sms-pumping-protection` and `disabled`
+- Change library and docs visibility of the SMS Pumping Protection API to public
+
+**Api**
+- Added optional parameter `CallerDisplayName` for create call api
+
+**Audiences**
+- ## 2026-11-16
+- **Added 8 new path(s)**:
+- `/preview/Audiences` (AdminListAudiences)
+- `/preview/Audiences/{audienceId}` (AdminFetchAudience)
+- `/preview/Audiences/{audienceId}/AudienceOperations` (AdminListAudienceOperations)
+- `/preview/AudienceSnapshots` (AdminListAudienceSnapshots)
+- `/preview/AudienceSnapshots/{audienceSnapshotId}` (AdminFetchAudienceSnapshot)
+- `/preview/AudienceSnapshots/{audienceSnapshotId}/AudienceOperations` (AdminListAudienceSnapshotOperations)
+- `/preview/AudienceOperations/{audienceOperationId}` (AdminFetchAudienceOperation)
+- `/preview/AudienceOperations` (AdminListAccountAudienceOperations)
+- ## 2026-12-02
+- Schema elements are now identified by `id` instead of `name` + `kind`:
+- `FetchSchema` moves from `/preview/Audiences/Schemas/{name}` to `/preview/Audiences/Schemas/{id}`
+- `SchemaElement`, `SchemaDefinition` and `SchemaRef` drop `kind` and `name`, and gain required `id`, `displayName` and `tags`
+- `ListSchemas` filters by `tags` (for example `tags=category:TRAIT_GROUP`) instead of `kind`
+- Added `SchemaTags` and `SchemaTypeId`, and removed `SchemaElementKind`
+- Removed `storeType` from `Audience`
+- Removed `storeType` from `AudienceSnapshot.source` when the snapshot was taken directly from a store (the source is now `AudienceStoreSource`: `storeId` + `criteria`)
+- Moved `ListSchemas` and `ValidateSchema` under the `Audiences` tag (previously `Schemas`)
+- ## 2026-12-01
+- Removed `stage-us1` from `supportedRealms` of the ComputedTrait operations (they stay dev-only)
+- **Breaking changes**:
+- `ListAudiences`: removed the `storeType` query parameter; filter by `storeId` alone
+- `FetchAudienceSnapshot`: the response is the `AudienceSnapshot` itself, no longer wrapped in `{"audienceSnapshot": ...}` (`AudienceSnapshotDetailResult` is removed)
+- **Content updates**:
+- `ListAudienceSnapshotProfiles`: `profiles` has `maxItems: 1000`
+- Path parameters (`audienceId`, `audienceSnapshotId`, `audienceOperationId`, `cohortId`, `cohortSnapshotId`, `cohortOperationId`, `computedTraitDefinitionId`, `computedTraitId`, `computedTraitOperationId`) reference their ID schema and carry its description, instead of a plain string
+- Updated description for `ListAudiences` and the `StoreId` and `Tags` parameters (no `storeType` pairing)
+- Shared error, pagination and count examples and descriptions use Audience wording (`/preview/Audiences` instances, `audienceNotFound`, `meta.key: audiences`, `ProfileCount` and `PartitionCount`, and `CreateAudienceSnapshot` in the daily rate-limit headers)
+- ## 2026-11-25
+- Added `stage-us1` to `supportedRealms` of the Audiences, AudienceSnapshots and AudienceOperations operations and the ComputedTrait operations (enable the public API in stage)
+- **Content updates**:
+- Added parameter(s) to `UpdateAudience`: Idempotency-Key
+- Added parameter(s) to `DeleteAudience`: Idempotency-Key
+- ## 2026-11-18
+- **Added 3 new path(s)**:
+- `/preview/Audiences/Schemas` (ListSchemaElements)
+- `/preview/Audiences/Schemas/{name}` (FetchSchema)
+- `/preview/Audiences/SchemaValidations` (CreateSchemaValidations)
+- **Added 6 new path(s)**:
+- `/preview/Audiences` (ListAudiences, CreateAudience)
+- `/preview/Audiences/{audienceId}` (FetchAudience, UpdateAudience, DeleteAudience)
+- `/preview/AudienceSnapshots` (ListAudienceSnapshots, CreateAudienceSnapshot)
+- `/preview/AudienceSnapshots/{audienceSnapshotId}` (FetchAudienceSnapshot, DeleteAudienceSnapshot)
+- `/preview/AudienceSnapshots/{audienceSnapshotId}/Profiles` (ListAudienceSnapshotProfiles)
+- `/preview/AudienceOperations/{audienceOperationId}` (FetchAudienceOperation)
+- ## 2026-11-16
+- **Added 6 new path(s)**:
+- `/preview/ComputedTraitDefinitions` (ListComputedTraitDefinitions)
+- `/preview/ComputedTraitDefinitions/{computedTraitDefinitionId}` (FetchComputedTraitDefinition)
+- `/preview/ComputedTraits` (ListComputedTraits, CreateComputedTrait)
+- `/preview/ComputedTraits/{computedTraitId}` (FetchComputedTrait, UpdateComputedTrait, DeleteComputedTrait)
+- `/preview/ComputedTraits/{computedTraitId}/Status` (FetchComputedTraitStatus)
+- `/preview/ComputedTraitOperations/{computedTraitOperationId}` (FetchComputedTraitOperation)
+
+**Conversations**
+- Add Contexts endpoints (create, list, fetch, delete) under Conversations v2 (dev-us1, beta)
+
+**Destinations**
+- ## 2026-11-30
+- **Added 1 new path(s)**:
+- `/v1/ControlPlane/Subscriptions/{subscriptionId}/Mappings` (FetchSubscriptionMappings, UpdateSubscriptionMappings)
+
+**Iam**
+- Added the nullable added_by (the name of the user, looked up when read), added_by_sid and date_added to each account of account_access in the GET and PUT /v1/Organization/AgentsRegistration/Permissions response: who added the account to the selection and when. An account that stays in the selection keeps all three when it is saved again, and an account chosen before this was recorded has null for all three
+- Changed the refusals of POST /v1/Organization/AgentsRegistration to status 400 with code 70001 and an error_type (AGENT_ALREADY_REGISTERED, AGENT_REGISTERED_IN_OTHER_CATEGORY, AGENT_CLIENT_URL_INVALID, AGENT_TYPE_INVALID or AGENT_TYPE_NOT_ALLOWED_FOR_URL), so Console shows the message to the admin. A URL that is already registered was a 409 with code 1308, and the 409 response is removed; the other refusals were a 400 with a generic code, so only their code changes. The messages are unchanged, and 403 and 404 are unchanged. A consumer that matches the 409 or the old code has to match 400 and error_type instead
+- Added accountAccess (mode ALL_ACCOUNTS or SPECIFIC_ACCOUNTS, with up to 20 accountSids) to the PUT /v1/Organization/AgentsRegistration/Permissions request, to limit the agents of a CIMD category to chosen accounts, and account_access (the mode and the accounts, each with its name and type) to the GET and PUT responses, and AGENT_NOT_ENABLED_FOR_ACCOUNT to the error_type of a GET /v1/Account/AuthorizedApps 401. A chosen account covers its subaccounts, so accountSids takes main accounts only (a subaccount is a 400) and a subaccount of a chosen account is not refused
+- Added the GET /v1/Organization/AgentsRegistration/KnownClients route (dev-us1, stage-us1, prod-us1): the agents each CIMD category, MCP and CLI, knows, with each one's name, its CIMD document URL and whether the caller's organization has registered it, so a screen can offer them instead of asking an admin to paste a URL. Not paged. The caller must be an agent admin in the organization, as for the list of registrations
+- Added the nullable is_subaccount to the account of an MCP or CLI connection in GET /v1/Account/AuthorizedApps/{consentSid}, GET /v1/Account/AuthorizedApps/list, GET /v1/Organization/AuthorizedApps/{consentSid} and GET /v1/Organization/AuthorizedApps: true for a subaccount, false for a main account, null when the account could not be read. The Organization endpoints return it once id-oauth-provider runs with the authorizer client that carries it; until then it is null
+- Changed the 404 body of GET /v1/Account/AuthorizedApps, for an oidcLoginState whose auth flow is unknown, expired or already finished (an MCP agent and an OAuth application alike): the code is now 70001 instead of the generic not-found code, the message is "This consent request has expired or was already completed", and the body adds error_type AUTH_FLOW_NOT_FOUND. The status stays 404. A consumer that matches on the old not-found code for this response has to match 70001 or the status instead
+- Added the MCP agent consent fields to GET /v1/Account/AuthorizedApps: agent, account, organization, sections (the offered permissions per context) and redirect, and a 401 body with redirect and client_id when the account is on the Legacy Console, has no organization, or its organization is not in the MCP private beta or has not registered or enabled the agent (code 70001 for all four; error_type says which: ACCOUNT_NOT_ON_ONE_CONSOLE, ACCOUNT_NOT_IN_ORG, AGENT_PRIVATE_BETA_DISABLED or AGENT_NOT_ENABLED_IN_ORG, and the last two also carry organization_sid and organization_friendly_name). oauth_app_sid, client_sid, consent_state and app_permissions are now nullable, since an MCP agent response does not use them
+
+**Insights**
+- Added `CONTAINS` and `NOT_CONTAINS` filter operators to Query and QueryJobs.
+
+**Instrumentation**
+- ## 2026-12-02
+- **CreateInsightsQueryResults enabled in `stage-us1`**: `POST /v1/Insights/Query` sets its own `supportedRealms` (`dev-us1`, `stage-us1`) and enables IAM in `stage-us1`. Still behind `api.events-ingress.enabled`. The spec default stays `dev-us1`, so no other operation changes
+- ## 2026-12-01
+- **Control Plane and BehavioralEvents enabled in `stage-us1`**: every `/v1/ControlPlane/*` operation, CreateBehavioralEvents and its preflight set their own `supportedRealms` (`dev-us1`, `stage-us1`); the Control Plane operations also enable IAM in `stage-us1`. The spec default stays `dev-us1`, so no other operation changes
+- ## 2026-11-18
+- **Added CreateInsightsQueryResults** (`dev-us1`, behind `api.events-ingress.enabled`): `POST /v1/Insights/Query` queries event counts for an account's event producers with the Insights Platform's DataMart query contract over the `EventCounts` cube. Rest Proxy rewrites it to `/v1/DataMart/Query` on `events-domain`. IAM operation `POST-/v1/Insights/Query`
+- Added the `EventStats` tag, the `BehavioralEventsQueryRequest`, `BehavioralEventsQueryResponse`, `InsightsQueryRequest`, `InsightsQueryResponse`, `QueryDefinition`, `InsightsPaginationMeta` and `InsightsErrorResponse` schemas, and the `BehavioralEventsBadRequestError` and `BehavioralEventsInternalServerError` responses. 400 and 500 return insights-api's error body (`code` is the HTTP status), declared with v0.1's optional `more_info` and `status`
+- Results come back in one page of up to `pageSize` rows (no page token on this route); send `pageSize=1000`. `meta.pageSize` is the size requested
+- ## 2026-11-16
+- **CreateBehavioralEvents CORS preflight allows `Content-Encoding`** (`dev-us1`): the OPTIONS response for `/v1/EventProducers/{producerId}/BehavioralEvents` adds `Content-Encoding` to `Access-Control-Allow-Headers`, so browsers can send gzip bodies, and sets `Access-Control-Max-Age: 600` so browsers cache the preflight for 10 minutes
+- **CreateBehavioralEvents 429s expose `Retry-After` to browsers** (`dev-us1`): `restProxyCorsHeadersOverride: false` on the POST. rest-proxy keeps CORS headers the downstream sends and adds its missing defaults (such as `Access-Control-Allow-Origin`) to every response, including 429s. The gateway's 429 sets `Access-Control-Expose-Headers: ETag, Twilio-Request-Id, Retry-After` (events-domain #229), so this only applies to 429s from the gateway's rate limiter
+
+**Intelligence**
+- Added admin `GET /v1/RedactionConfigurations` and `GET /v1/RedactionConfigurations/{id}` (read-only, OneAdmin)
+- Exposed admin `GET /v1/RedactionConfigurations` and `GET /v1/RedactionConfigurations/{id}` in prod-us1
+
+**Knowledge**
+- ## 2026-11-18
+- **Content updates**:
+- `AdminCreateKnowledgeMigrationRetry`: optional `kind` (`retry` or `repair`) in the request; with `repair` the dry run returns a `RepairPlan` and the start returns a `RepairRun`; new 422 reasons `NOT_CND_PRIMARY_OR_CND_ONLY` and `NOTHING_TO_REPAIR` (real run only; a dry run with nothing to repair returns the plan with `toRepair` 0)
+- `AdminFetchKnowledgeMigrationRetry`: returns a `RepairRun` for the handle of a repair
+- Added schemas: RepairSkipReason, RepairCounts, RepairRecord, RepairPlanBody, RepairPlan, RepairRunRecord, RepairRun
+- Added properties to `RetryCreate`: kind
+
+**Lookups**
+- Replace the `Next` query parameter and `next` response field of `GET /v2/Jobs` with the `PageToken` query parameter and `metadata` (`next_page_token`, `previous_page_token`, `page_size`) in the response **(breaking change)**
+- Add `POST /v2/PhoneNumbers/Query` endpoint to lookup a phone number sending all the inputs in the request body
+
+**Memory**
+- ## 2026-11-26
+- **Added 4 new path(s)** for Entities:
+- `/v1/Stores/{storeId}/Entities` (ListEntities, CreateEntities)
+- `/v1/Stores/{storeId}/Entities/Query` (CreateEntitiesQuery)
+- `/v1/Stores/{storeId}/Entities/{entityId}` (FetchEntity, UpdateEntity, DeleteEntity)
+- `/v1/Stores/{storeId}/Entities/{entityId}/ReferencedBy` (ListEntityReferencedBy)
+- The endpoints are in preview, hidden from the helper libraries and gated behind the `api.sierra.enabled` beta feature.
+
+**Segment**
+- ## 2026-11-19
+- Add Query Athena routes through the oneadmin-gateway DB service: `POST /v1/Segment/Db/Athena/Queries`, `POST /v1/Segment/Db/Athena/Queries/{QueryId}/Results`, `GET /v1/Segment/Db/Athena/Queries/{QueryId}/Csv`, `GET /v1/Segment/Db/Athena/Stored/ListTables`
+- Warehouse Tool CLI parity: remove `POST /v1/Segment/WarehouseTool/Warehouses/{WarehouseId}/Schemas/DisableCollections` (use `Schemas/UpdateCollections` with `disable`)
+- Warehouse Tool: `run_id` is optional on `GET .../Sync` and `GET .../Sync/Tasks`; `source`, `collection` and `date` are required on `GET /Objects/Get`, `/Objects/Count` and `/Objects/Changes` (`internal_id` also required on Get); `backfill_id` is required on `GET /Backfill`
+- Warehouse Tool: `Backfill/Start` takes `notify` as a boolean and `allowed_tables` as an array of strings; document from/to vs full rules; `Feature/Enable` requires `project` when `profile_sync` is true; document `Schemas/Update` and `Schemas/UpdateCollections` enable/disable/type rules
+
+**Serverless**
+- Add Build Status Details endpoint
+
+**Verify**
+- Add `Risk.TelemetryId` optional parameter on Verification creation to request a device risk evaluation.
+- Add `risk_response` to the Verification resource, the outcome of the device risk evaluation (`allow`, `block`, `unavailable` or `error`), recorded on Verification creation when an evaluation was requested and returned by create, fetch and update. Omitted when no evaluation was requested.
+- Document the 403 (`60413`) returned on Verification creation when the device risk evaluation blocks it and the service enforces the result.
+
+
 [2026-11-17] Version 9.13.1
 ---------------------------
 **Twiml**

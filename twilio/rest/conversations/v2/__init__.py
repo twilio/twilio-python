@@ -18,6 +18,7 @@ from twilio.base.domain import Domain
 from twilio.rest.conversations.v2.action import ActionList
 from twilio.rest.conversations.v2.communication import CommunicationList
 from twilio.rest.conversations.v2.configuration import ConfigurationList
+from twilio.rest.conversations.v2.context import ContextList
 from twilio.rest.conversations.v2.conversation import ConversationList
 from twilio.rest.conversations.v2.operation import OperationList
 from twilio.rest.conversations.v2.participant import ParticipantList
@@ -69,6 +70,20 @@ class V2(Version):
         if self._configurations is None:
             self._configurations = ConfigurationList(self)
         return self._configurations
+
+    def contexts(self, conversation_id: str, context_id: str = None):
+        """
+        Access the ContextList resource
+
+        :param conversation_id:
+
+        :param context_id: Optional instance ID to directly access ContextContext
+        :returns: ContextList instance if context_id is None, otherwise ContextContext
+        """
+        list_instance = ContextList(self, conversation_id)
+        if context_id is not None:
+            return list_instance(context_id)
+        return list_instance
 
     @property
     def conversations(self) -> ConversationList:

@@ -95,6 +95,42 @@ class QueryJobInstance(InstanceResource):
             )
         return self._context
 
+    def delete(self) -> bool:
+        """
+        Deletes the QueryJobInstance
+
+
+        :returns: True if delete succeeds, False otherwise
+        """
+        return self._proxy.delete()
+
+    async def delete_async(self) -> bool:
+        """
+        Asynchronous coroutine that deletes the QueryJobInstance
+
+
+        :returns: True if delete succeeds, False otherwise
+        """
+        return await self._proxy.delete_async()
+
+    def delete_with_http_info(self) -> ApiResponse:
+        """
+        Deletes the QueryJobInstance with HTTP info
+
+
+        :returns: ApiResponse with success boolean, status code, and headers
+        """
+        return self._proxy.delete_with_http_info()
+
+    async def delete_with_http_info_async(self) -> ApiResponse:
+        """
+        Asynchronous coroutine that deletes the QueryJobInstance with HTTP info
+
+
+        :returns: ApiResponse with success boolean, status code, and headers
+        """
+        return await self._proxy.delete_with_http_info_async()
+
     def fetch(self) -> "QueryJobInstance":
         """
         Fetch the QueryJobInstance
@@ -159,6 +195,78 @@ class QueryJobContext(InstanceContext):
         self._uri = "/InsightsDomains/Conversations/QueryJobs/{operation_id}".format(
             **self._solution
         )
+
+    def _delete(self) -> tuple:
+        """
+        Internal helper for delete operation
+
+        Returns:
+            tuple: (success_boolean, status_code, headers)
+        """
+
+        headers = values.of({})
+
+        headers["Accept"] = "application/json"
+
+        return self._version.delete_with_response_info(
+            method="DELETE", uri=self._uri, headers=headers
+        )
+
+    def delete(self) -> bool:
+        """
+        Deletes the QueryJobInstance
+
+
+        :returns: True if delete succeeds, False otherwise
+        """
+        success, _, _ = self._delete()
+        return success
+
+    def delete_with_http_info(self) -> ApiResponse:
+        """
+        Deletes the QueryJobInstance and return response metadata
+
+
+        :returns: ApiResponse with success boolean, status code, and headers
+        """
+        success, status_code, headers = self._delete()
+        return ApiResponse(data=success, status_code=status_code, headers=headers)
+
+    async def _delete_async(self) -> tuple:
+        """
+        Internal async helper for delete operation
+
+        Returns:
+            tuple: (success_boolean, status_code, headers)
+        """
+
+        headers = values.of({})
+
+        headers["Accept"] = "application/json"
+
+        return await self._version.delete_with_response_info_async(
+            method="DELETE", uri=self._uri, headers=headers
+        )
+
+    async def delete_async(self) -> bool:
+        """
+        Asynchronous coroutine that deletes the QueryJobInstance
+
+
+        :returns: True if delete succeeds, False otherwise
+        """
+        success, _, _ = await self._delete_async()
+        return success
+
+    async def delete_with_http_info_async(self) -> ApiResponse:
+        """
+        Asynchronous coroutine that deletes the QueryJobInstance and return response metadata
+
+
+        :returns: ApiResponse with success boolean, status code, and headers
+        """
+        success, status_code, headers = await self._delete_async()
+        return ApiResponse(data=success, status_code=status_code, headers=headers)
 
     def _fetch(self) -> tuple:
         """
@@ -285,12 +393,18 @@ class QueryJobList(ListResource):
     class InsightsQueryRequest(object):
         """
         :ivar domain: The business domain to execute the query against
+        :ivar properties:
         :ivar query:
         """
 
         def __init__(self, payload: Dict[str, Any]):
 
             self.domain: Optional[str] = payload.get("domain")
+            self.properties: Optional[QueryList.InsightsQueryRequestProperties] = (
+                QueryList.InsightsQueryRequestProperties(payload.get("properties"))
+                if isinstance(payload.get("properties"), dict)
+                else payload.get("properties")
+            )
             self.query: Optional[QueryList.QueryDefinition] = (
                 QueryList.QueryDefinition(payload.get("query"))
                 if isinstance(payload.get("query"), dict)
@@ -300,6 +414,9 @@ class QueryJobList(ListResource):
         def to_dict(self):
             return {
                 "domain": self.domain,
+                "properties": (
+                    self.properties.to_dict() if self.properties is not None else None
+                ),
                 "query": self.query.to_dict() if self.query is not None else None,
             }
 

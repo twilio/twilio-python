@@ -54,6 +54,7 @@ class VerificationInstance(InstanceResource):
     :ivar date_created: The date and time in GMT when the resource was created specified in [RFC 2822](https://www.ietf.org/rfc/rfc2822.txt) format.
     :ivar date_updated: The date and time in GMT when the resource was last updated specified in [RFC 2822](https://www.ietf.org/rfc/rfc2822.txt) format.
     :ivar sna: The set of fields used for a silent network auth (`sna`) verification. Contains a single field with the URL to be invoked to verify the phone number.
+    :ivar risk_response: The outcome of the device risk evaluation requested with `Risk.TelemetryId`. Can be: `allow`, `block`, `unavailable` (the risk engine could not be reached in time) or `error` (the risk engine returned an error). Whether a `block` is enforced depends on the service configuration: in log only mode it is recorded and the verification proceeds; when enforced, no verification is created and create returns a 403. Omitted when no evaluation was attempted, either because `Risk.TelemetryId` was not provided or because the account is not enabled for device risk evaluation.
     :ivar url: The absolute URL of the Verification resource.
     """
 
@@ -86,6 +87,7 @@ class VerificationInstance(InstanceResource):
             payload.get("date_updated")
         )
         self.sna: Optional[Dict[str, object]] = payload.get("sna")
+        self.risk_response: Optional[str] = payload.get("risk_response")
         self.url: Optional[str] = payload.get("url")
 
         self._solution = {
@@ -493,6 +495,7 @@ class VerificationList(ListResource):
         enable_sna_client_token: Union[bool, object] = values.unset,
         risk_check: Union["VerificationInstance.RiskCheck", object] = values.unset,
         tags: Union[str, object] = values.unset,
+        risk_telemetry_id: Union[str, object] = values.unset,
     ) -> tuple:
         """
         Internal helper for create operation
@@ -524,6 +527,7 @@ class VerificationList(ListResource):
                 ),
                 "RiskCheck": risk_check,
                 "Tags": tags,
+                "Risk.TelemetryId": risk_telemetry_id,
             }
         )
         headers = values.of({"Content-Type": "application/x-www-form-urlencoded"})
@@ -557,6 +561,7 @@ class VerificationList(ListResource):
         enable_sna_client_token: Union[bool, object] = values.unset,
         risk_check: Union["VerificationInstance.RiskCheck", object] = values.unset,
         tags: Union[str, object] = values.unset,
+        risk_telemetry_id: Union[str, object] = values.unset,
     ) -> VerificationInstance:
         """
         Create the VerificationInstance
@@ -580,6 +585,7 @@ class VerificationList(ListResource):
         :param enable_sna_client_token: An optional Boolean value to indicate the requirement of sna client token in the SNA URL invocation response for added security. This token must match in the Verification Check request to confirm phone number verification.
         :param risk_check:
         :param tags: A string containing a JSON map of key value pairs of tags to be recorded as metadata for the message. The tags will also be included as part of the verification and message status event type payloads. The object may contain up to 10 tags. Keys and values can each be up to 128 characters in length. **This value should not contain PII.**
+        :param risk_telemetry_id: The device telemetry identifier produced by the Twilio device fingerprinting SDK for the session requesting the verification. When provided, Verify requests a device risk evaluation before sending the verification and returns its outcome in `risk_response`. Each value can be evaluated only once, so a new one is required for every request, including resends; a reused value is blocked. **This value should not contain PII.**
 
         :returns: The created VerificationInstance
         """
@@ -603,6 +609,7 @@ class VerificationList(ListResource):
             enable_sna_client_token=enable_sna_client_token,
             risk_check=risk_check,
             tags=tags,
+            risk_telemetry_id=risk_telemetry_id,
         )
         return VerificationInstance(
             self._version, payload, service_sid=self._solution["service_sid"]
@@ -629,6 +636,7 @@ class VerificationList(ListResource):
         enable_sna_client_token: Union[bool, object] = values.unset,
         risk_check: Union["VerificationInstance.RiskCheck", object] = values.unset,
         tags: Union[str, object] = values.unset,
+        risk_telemetry_id: Union[str, object] = values.unset,
     ) -> ApiResponse:
         """
         Create the VerificationInstance and return response metadata
@@ -652,6 +660,7 @@ class VerificationList(ListResource):
         :param enable_sna_client_token: An optional Boolean value to indicate the requirement of sna client token in the SNA URL invocation response for added security. This token must match in the Verification Check request to confirm phone number verification.
         :param risk_check:
         :param tags: A string containing a JSON map of key value pairs of tags to be recorded as metadata for the message. The tags will also be included as part of the verification and message status event type payloads. The object may contain up to 10 tags. Keys and values can each be up to 128 characters in length. **This value should not contain PII.**
+        :param risk_telemetry_id: The device telemetry identifier produced by the Twilio device fingerprinting SDK for the session requesting the verification. When provided, Verify requests a device risk evaluation before sending the verification and returns its outcome in `risk_response`. Each value can be evaluated only once, so a new one is required for every request, including resends; a reused value is blocked. **This value should not contain PII.**
 
         :returns: ApiResponse with instance, status code, and headers
         """
@@ -675,6 +684,7 @@ class VerificationList(ListResource):
             enable_sna_client_token=enable_sna_client_token,
             risk_check=risk_check,
             tags=tags,
+            risk_telemetry_id=risk_telemetry_id,
         )
         instance = VerificationInstance(
             self._version, payload, service_sid=self._solution["service_sid"]
@@ -702,6 +712,7 @@ class VerificationList(ListResource):
         enable_sna_client_token: Union[bool, object] = values.unset,
         risk_check: Union["VerificationInstance.RiskCheck", object] = values.unset,
         tags: Union[str, object] = values.unset,
+        risk_telemetry_id: Union[str, object] = values.unset,
     ) -> tuple:
         """
         Internal async helper for create operation
@@ -733,6 +744,7 @@ class VerificationList(ListResource):
                 ),
                 "RiskCheck": risk_check,
                 "Tags": tags,
+                "Risk.TelemetryId": risk_telemetry_id,
             }
         )
         headers = values.of({"Content-Type": "application/x-www-form-urlencoded"})
@@ -766,6 +778,7 @@ class VerificationList(ListResource):
         enable_sna_client_token: Union[bool, object] = values.unset,
         risk_check: Union["VerificationInstance.RiskCheck", object] = values.unset,
         tags: Union[str, object] = values.unset,
+        risk_telemetry_id: Union[str, object] = values.unset,
     ) -> VerificationInstance:
         """
         Asynchronously create the VerificationInstance
@@ -789,6 +802,7 @@ class VerificationList(ListResource):
         :param enable_sna_client_token: An optional Boolean value to indicate the requirement of sna client token in the SNA URL invocation response for added security. This token must match in the Verification Check request to confirm phone number verification.
         :param risk_check:
         :param tags: A string containing a JSON map of key value pairs of tags to be recorded as metadata for the message. The tags will also be included as part of the verification and message status event type payloads. The object may contain up to 10 tags. Keys and values can each be up to 128 characters in length. **This value should not contain PII.**
+        :param risk_telemetry_id: The device telemetry identifier produced by the Twilio device fingerprinting SDK for the session requesting the verification. When provided, Verify requests a device risk evaluation before sending the verification and returns its outcome in `risk_response`. Each value can be evaluated only once, so a new one is required for every request, including resends; a reused value is blocked. **This value should not contain PII.**
 
         :returns: The created VerificationInstance
         """
@@ -812,6 +826,7 @@ class VerificationList(ListResource):
             enable_sna_client_token=enable_sna_client_token,
             risk_check=risk_check,
             tags=tags,
+            risk_telemetry_id=risk_telemetry_id,
         )
         return VerificationInstance(
             self._version, payload, service_sid=self._solution["service_sid"]
@@ -838,6 +853,7 @@ class VerificationList(ListResource):
         enable_sna_client_token: Union[bool, object] = values.unset,
         risk_check: Union["VerificationInstance.RiskCheck", object] = values.unset,
         tags: Union[str, object] = values.unset,
+        risk_telemetry_id: Union[str, object] = values.unset,
     ) -> ApiResponse:
         """
         Asynchronously create the VerificationInstance and return response metadata
@@ -861,6 +877,7 @@ class VerificationList(ListResource):
         :param enable_sna_client_token: An optional Boolean value to indicate the requirement of sna client token in the SNA URL invocation response for added security. This token must match in the Verification Check request to confirm phone number verification.
         :param risk_check:
         :param tags: A string containing a JSON map of key value pairs of tags to be recorded as metadata for the message. The tags will also be included as part of the verification and message status event type payloads. The object may contain up to 10 tags. Keys and values can each be up to 128 characters in length. **This value should not contain PII.**
+        :param risk_telemetry_id: The device telemetry identifier produced by the Twilio device fingerprinting SDK for the session requesting the verification. When provided, Verify requests a device risk evaluation before sending the verification and returns its outcome in `risk_response`. Each value can be evaluated only once, so a new one is required for every request, including resends; a reused value is blocked. **This value should not contain PII.**
 
         :returns: ApiResponse with instance, status code, and headers
         """
@@ -884,6 +901,7 @@ class VerificationList(ListResource):
             enable_sna_client_token=enable_sna_client_token,
             risk_check=risk_check,
             tags=tags,
+            risk_telemetry_id=risk_telemetry_id,
         )
         instance = VerificationInstance(
             self._version, payload, service_sid=self._solution["service_sid"]

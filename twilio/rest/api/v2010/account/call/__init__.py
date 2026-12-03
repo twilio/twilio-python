@@ -1105,6 +1105,7 @@ class CallList(ListResource):
         recording_status_callback_event: Union[List[str], object] = values.unset,
         trim: Union[str, object] = values.unset,
         caller_id: Union[str, object] = values.unset,
+        caller_display_name: Union[str, object] = values.unset,
         machine_detection_speech_threshold: Union[int, object] = values.unset,
         machine_detection_speech_end_threshold: Union[int, object] = values.unset,
         machine_detection_silence_timeout: Union[int, object] = values.unset,
@@ -1157,6 +1158,7 @@ class CallList(ListResource):
                 ),
                 "Trim": trim,
                 "CallerId": caller_id,
+                "CallerDisplayName": caller_display_name,
                 "MachineDetectionSpeechThreshold": machine_detection_speech_threshold,
                 "MachineDetectionSpeechEndThreshold": machine_detection_speech_end_threshold,
                 "MachineDetectionSilenceTimeout": machine_detection_silence_timeout,
@@ -1209,6 +1211,7 @@ class CallList(ListResource):
         recording_status_callback_event: Union[List[str], object] = values.unset,
         trim: Union[str, object] = values.unset,
         caller_id: Union[str, object] = values.unset,
+        caller_display_name: Union[str, object] = values.unset,
         machine_detection_speech_threshold: Union[int, object] = values.unset,
         machine_detection_speech_end_threshold: Union[int, object] = values.unset,
         machine_detection_silence_timeout: Union[int, object] = values.unset,
@@ -1251,6 +1254,7 @@ class CallList(ListResource):
         :param recording_status_callback_event: The recording status events that will trigger calls to the URL specified in `recording_status_callback`. Can be: `in-progress`, `completed` and `absent`. Defaults to `completed`. Separate  multiple values with a space.
         :param trim: Whether to trim any leading and trailing silence from the recording. Can be: `trim-silence` or `do-not-trim` and the default is `trim-silence`.
         :param caller_id: The phone number, SIP address, or Client identifier that made this call. Phone numbers are in [E.164 format](https://wwnw.twilio.com/docs/glossary/what-e164) (e.g., +16175551212). SIP addresses are formatted as `name@company.com`.
+        :param caller_display_name: The name that populates the display name in the From header. Must be between 2 and 255 characters after leading and trailing whitespace is removed, and cannot contain control characters or unpaired surrogates. An empty value is treated as not provided. Only applicable for calls to a SIP address; an invalid value returns a 400 error.
         :param machine_detection_speech_threshold: The number of milliseconds that is used as the measuring stick for the length of the speech activity, where durations lower than this value will be interpreted as a human and longer than this value as a machine. Possible Values: 1000-6000. Default: 2400.
         :param machine_detection_speech_end_threshold: The number of milliseconds of silence after speech activity at which point the speech activity is considered complete. Possible Values: 500-5000. Default: 1200.
         :param machine_detection_silence_timeout: The number of milliseconds of initial silence after which an `unknown` AnsweredBy result will be returned. Possible Values: 2000-10000. Default: 5000.
@@ -1293,6 +1297,7 @@ class CallList(ListResource):
             recording_status_callback_event=recording_status_callback_event,
             trim=trim,
             caller_id=caller_id,
+            caller_display_name=caller_display_name,
             machine_detection_speech_threshold=machine_detection_speech_threshold,
             machine_detection_speech_end_threshold=machine_detection_speech_end_threshold,
             machine_detection_silence_timeout=machine_detection_silence_timeout,
@@ -1338,6 +1343,7 @@ class CallList(ListResource):
         recording_status_callback_event: Union[List[str], object] = values.unset,
         trim: Union[str, object] = values.unset,
         caller_id: Union[str, object] = values.unset,
+        caller_display_name: Union[str, object] = values.unset,
         machine_detection_speech_threshold: Union[int, object] = values.unset,
         machine_detection_speech_end_threshold: Union[int, object] = values.unset,
         machine_detection_silence_timeout: Union[int, object] = values.unset,
@@ -1380,6 +1386,7 @@ class CallList(ListResource):
         :param recording_status_callback_event: The recording status events that will trigger calls to the URL specified in `recording_status_callback`. Can be: `in-progress`, `completed` and `absent`. Defaults to `completed`. Separate  multiple values with a space.
         :param trim: Whether to trim any leading and trailing silence from the recording. Can be: `trim-silence` or `do-not-trim` and the default is `trim-silence`.
         :param caller_id: The phone number, SIP address, or Client identifier that made this call. Phone numbers are in [E.164 format](https://wwnw.twilio.com/docs/glossary/what-e164) (e.g., +16175551212). SIP addresses are formatted as `name@company.com`.
+        :param caller_display_name: The name that populates the display name in the From header. Must be between 2 and 255 characters after leading and trailing whitespace is removed, and cannot contain control characters or unpaired surrogates. An empty value is treated as not provided. Only applicable for calls to a SIP address; an invalid value returns a 400 error.
         :param machine_detection_speech_threshold: The number of milliseconds that is used as the measuring stick for the length of the speech activity, where durations lower than this value will be interpreted as a human and longer than this value as a machine. Possible Values: 1000-6000. Default: 2400.
         :param machine_detection_speech_end_threshold: The number of milliseconds of silence after speech activity at which point the speech activity is considered complete. Possible Values: 500-5000. Default: 1200.
         :param machine_detection_silence_timeout: The number of milliseconds of initial silence after which an `unknown` AnsweredBy result will be returned. Possible Values: 2000-10000. Default: 5000.
@@ -1422,6 +1429,7 @@ class CallList(ListResource):
             recording_status_callback_event=recording_status_callback_event,
             trim=trim,
             caller_id=caller_id,
+            caller_display_name=caller_display_name,
             machine_detection_speech_threshold=machine_detection_speech_threshold,
             machine_detection_speech_end_threshold=machine_detection_speech_end_threshold,
             machine_detection_silence_timeout=machine_detection_silence_timeout,
@@ -1468,6 +1476,7 @@ class CallList(ListResource):
         recording_status_callback_event: Union[List[str], object] = values.unset,
         trim: Union[str, object] = values.unset,
         caller_id: Union[str, object] = values.unset,
+        caller_display_name: Union[str, object] = values.unset,
         machine_detection_speech_threshold: Union[int, object] = values.unset,
         machine_detection_speech_end_threshold: Union[int, object] = values.unset,
         machine_detection_silence_timeout: Union[int, object] = values.unset,
@@ -1520,6 +1529,7 @@ class CallList(ListResource):
                 ),
                 "Trim": trim,
                 "CallerId": caller_id,
+                "CallerDisplayName": caller_display_name,
                 "MachineDetectionSpeechThreshold": machine_detection_speech_threshold,
                 "MachineDetectionSpeechEndThreshold": machine_detection_speech_end_threshold,
                 "MachineDetectionSilenceTimeout": machine_detection_silence_timeout,
@@ -1572,6 +1582,7 @@ class CallList(ListResource):
         recording_status_callback_event: Union[List[str], object] = values.unset,
         trim: Union[str, object] = values.unset,
         caller_id: Union[str, object] = values.unset,
+        caller_display_name: Union[str, object] = values.unset,
         machine_detection_speech_threshold: Union[int, object] = values.unset,
         machine_detection_speech_end_threshold: Union[int, object] = values.unset,
         machine_detection_silence_timeout: Union[int, object] = values.unset,
@@ -1614,6 +1625,7 @@ class CallList(ListResource):
         :param recording_status_callback_event: The recording status events that will trigger calls to the URL specified in `recording_status_callback`. Can be: `in-progress`, `completed` and `absent`. Defaults to `completed`. Separate  multiple values with a space.
         :param trim: Whether to trim any leading and trailing silence from the recording. Can be: `trim-silence` or `do-not-trim` and the default is `trim-silence`.
         :param caller_id: The phone number, SIP address, or Client identifier that made this call. Phone numbers are in [E.164 format](https://wwnw.twilio.com/docs/glossary/what-e164) (e.g., +16175551212). SIP addresses are formatted as `name@company.com`.
+        :param caller_display_name: The name that populates the display name in the From header. Must be between 2 and 255 characters after leading and trailing whitespace is removed, and cannot contain control characters or unpaired surrogates. An empty value is treated as not provided. Only applicable for calls to a SIP address; an invalid value returns a 400 error.
         :param machine_detection_speech_threshold: The number of milliseconds that is used as the measuring stick for the length of the speech activity, where durations lower than this value will be interpreted as a human and longer than this value as a machine. Possible Values: 1000-6000. Default: 2400.
         :param machine_detection_speech_end_threshold: The number of milliseconds of silence after speech activity at which point the speech activity is considered complete. Possible Values: 500-5000. Default: 1200.
         :param machine_detection_silence_timeout: The number of milliseconds of initial silence after which an `unknown` AnsweredBy result will be returned. Possible Values: 2000-10000. Default: 5000.
@@ -1656,6 +1668,7 @@ class CallList(ListResource):
             recording_status_callback_event=recording_status_callback_event,
             trim=trim,
             caller_id=caller_id,
+            caller_display_name=caller_display_name,
             machine_detection_speech_threshold=machine_detection_speech_threshold,
             machine_detection_speech_end_threshold=machine_detection_speech_end_threshold,
             machine_detection_silence_timeout=machine_detection_silence_timeout,
@@ -1701,6 +1714,7 @@ class CallList(ListResource):
         recording_status_callback_event: Union[List[str], object] = values.unset,
         trim: Union[str, object] = values.unset,
         caller_id: Union[str, object] = values.unset,
+        caller_display_name: Union[str, object] = values.unset,
         machine_detection_speech_threshold: Union[int, object] = values.unset,
         machine_detection_speech_end_threshold: Union[int, object] = values.unset,
         machine_detection_silence_timeout: Union[int, object] = values.unset,
@@ -1743,6 +1757,7 @@ class CallList(ListResource):
         :param recording_status_callback_event: The recording status events that will trigger calls to the URL specified in `recording_status_callback`. Can be: `in-progress`, `completed` and `absent`. Defaults to `completed`. Separate  multiple values with a space.
         :param trim: Whether to trim any leading and trailing silence from the recording. Can be: `trim-silence` or `do-not-trim` and the default is `trim-silence`.
         :param caller_id: The phone number, SIP address, or Client identifier that made this call. Phone numbers are in [E.164 format](https://wwnw.twilio.com/docs/glossary/what-e164) (e.g., +16175551212). SIP addresses are formatted as `name@company.com`.
+        :param caller_display_name: The name that populates the display name in the From header. Must be between 2 and 255 characters after leading and trailing whitespace is removed, and cannot contain control characters or unpaired surrogates. An empty value is treated as not provided. Only applicable for calls to a SIP address; an invalid value returns a 400 error.
         :param machine_detection_speech_threshold: The number of milliseconds that is used as the measuring stick for the length of the speech activity, where durations lower than this value will be interpreted as a human and longer than this value as a machine. Possible Values: 1000-6000. Default: 2400.
         :param machine_detection_speech_end_threshold: The number of milliseconds of silence after speech activity at which point the speech activity is considered complete. Possible Values: 500-5000. Default: 1200.
         :param machine_detection_silence_timeout: The number of milliseconds of initial silence after which an `unknown` AnsweredBy result will be returned. Possible Values: 2000-10000. Default: 5000.
@@ -1785,6 +1800,7 @@ class CallList(ListResource):
             recording_status_callback_event=recording_status_callback_event,
             trim=trim,
             caller_id=caller_id,
+            caller_display_name=caller_display_name,
             machine_detection_speech_threshold=machine_detection_speech_threshold,
             machine_detection_speech_end_threshold=machine_detection_speech_end_threshold,
             machine_detection_silence_timeout=machine_detection_silence_timeout,

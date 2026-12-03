@@ -56,8 +56,6 @@ class ConversationInstance(InstanceResource):
         UNKNOWN = "UNKNOWN"
 
     """
-    :ivar status_url: URL to poll for operation status.
-    :ivar related: Named resource identifiers associated with this operation. Keys depend on the operation type: - config-create, config-update, config-delete: configurationId - conversation-delete: conversationId 
     :ivar id: Conversation ID.
     :ivar account_id: Account ID.
     :ivar configuration_id: Configuration ID. Null when the Conversation was created with an inline configuration.
@@ -69,6 +67,8 @@ class ConversationInstance(InstanceResource):
     :ivar metadata: Customer-managed key-value pairs. Maximum 8 entries; keys up to 128 characters allowing alphanumeric characters, periods, underscores, and dashes; values up to 512 characters.
     :ivar participants: Participants in this Conversation.
     :ivar action_id: The Action created for the request's `action`, present only on the create response that dispatched one. Poll `GET /v2/Conversations/{ConversationId}/Actions/{ActionId}` for its status. 
+    :ivar status_url: URL to poll for operation status.
+    :ivar related: Named resource identifiers associated with this operation. Keys depend on the operation type: - config-create, config-update, config-delete: configurationId - conversation-delete: conversationId 
     """
 
     def __init__(
@@ -76,8 +76,6 @@ class ConversationInstance(InstanceResource):
     ):
         super().__init__(version)
 
-        self.status_url: Optional[str] = payload.get("statusUrl")
-        self.related: Optional[Dict[str, str]] = payload.get("related")
         self.id: Optional[str] = payload.get("id")
         self.account_id: Optional[str] = payload.get("accountId")
         self.configuration_id: Optional[str] = payload.get("configurationId")
@@ -95,6 +93,8 @@ class ConversationInstance(InstanceResource):
         self.metadata: Optional[Dict[str, str]] = payload.get("metadata")
         self.participants: Optional[List[str]] = payload.get("participants")
         self.action_id: Optional[str] = payload.get("actionId")
+        self.status_url: Optional[str] = payload.get("statusUrl")
+        self.related: Optional[Dict[str, str]] = payload.get("related")
 
         # Only set _solution if path params are provided (not None)
         if id is not None:

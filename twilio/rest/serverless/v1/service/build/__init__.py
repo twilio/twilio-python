@@ -23,6 +23,7 @@ from twilio.base.list_resource import ListResource
 from twilio.base.version import Version
 from twilio.base.page import Page
 from twilio.rest.serverless.v1.service.build.build_status import BuildStatusList
+from twilio.rest.serverless.v1.service.build.build_status_detail import BuildStatusDetailList
 
 
 
@@ -185,6 +186,13 @@ class BuildInstance(InstanceResource):
         """
         return self._proxy.build_status
     
+    @property
+    def build_status_details(self) -> BuildStatusDetailList:
+        """
+        Access the build_status_details
+        """
+        return self._proxy.build_status_details
+    
     def __repr__(self) -> str:
         """
         Provide a friendly representation
@@ -216,6 +224,7 @@ class BuildContext(InstanceContext):
         self._uri = '/Services/{service_sid}/Builds/{sid}'.format(**self._solution)
         
         self._build_status: Optional[BuildStatusList] = None
+        self._build_status_details: Optional[BuildStatusDetailList] = None
     
     
     def _delete(self) -> tuple:
@@ -401,6 +410,19 @@ class BuildContext(InstanceContext):
                 self._solution['sid'],
             )
         return self._build_status
+    
+    @property
+    def build_status_details(self) -> BuildStatusDetailList:
+        """
+        Access the build_status_details
+        """
+        if self._build_status_details is None:
+            self._build_status_details = BuildStatusDetailList(
+                self._version, 
+                self._solution['service_sid'],
+                self._solution['sid'],
+            )
+        return self._build_status_details
     
     def __repr__(self) -> str:
         """
@@ -945,6 +967,8 @@ class BuildList(ListResource):
             target_url
         )
         return BuildPage(self._version, response, solution=self._solution)
+
+
 
 
 

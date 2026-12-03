@@ -39,6 +39,7 @@ class VoiceResponse(TwiML):
         hangup_on_star=None,
         time_limit=None,
         caller_id=None,
+        caller_display_name=None,
         record=None,
         trim=None,
         recording_status_callback=None,
@@ -65,6 +66,7 @@ class VoiceResponse(TwiML):
         :param hangup_on_star: Hangup call on star press
         :param time_limit: Max time length
         :param caller_id: Caller ID to display
+        :param caller_display_name: Display name to show in the SIP From header
         :param record: Record the call
         :param trim: Trim the recording
         :param recording_status_callback: Recording status callback URL
@@ -92,6 +94,7 @@ class VoiceResponse(TwiML):
                 hangup_on_star=hangup_on_star,
                 time_limit=time_limit,
                 caller_id=caller_id,
+                caller_display_name=caller_display_name,
                 record=record,
                 trim=trim,
                 recording_status_callback=recording_status_callback,
@@ -3050,6 +3053,7 @@ class Connect(TwiML):
         turn_detection=None,
         conversation_id=None,
         conversation_configuration=None,
+        turn_min_silence=None,
         **kwargs
     ):
         """
@@ -3094,6 +3098,7 @@ class Connect(TwiML):
         :param turn_detection: Whether turn detection should be used to decide when the caller has finished speaking. Defaults to false
         :param conversation_id: The ID of the Conversation
         :param conversation_configuration: The ID or the unique name of the Conversation configuration to be used
+        :param turn_min_silence: Minimum duration of silence that indicates the end of a turn
         :param kwargs: additional attributes
 
         :returns: <ConversationRelay> element
@@ -3139,6 +3144,7 @@ class Connect(TwiML):
                 turn_detection=turn_detection,
                 conversation_id=conversation_id,
                 conversation_configuration=conversation_configuration,
+                turn_min_silence=turn_min_silence,
                 **kwargs
             )
         )
@@ -3249,6 +3255,16 @@ class ConversationRelay(TwiML):
             )
         )
 
+    def failover(self, **kwargs):
+        """
+        Create a <Failover> element
+
+        :param kwargs: additional attributes
+
+        :returns: <Failover> element
+        """
+        return self.nest(Failover(**kwargs))
+
     def parameter(self, name=None, value=None, **kwargs):
         """
         Create a <Parameter> element
@@ -3260,6 +3276,58 @@ class ConversationRelay(TwiML):
         :returns: <Parameter> element
         """
         return self.nest(Parameter(name=name, value=value, **kwargs))
+
+
+class Failover(TwiML):
+    """<Failover> TwiML Noun"""
+
+    def __init__(self, **kwargs):
+        super(Failover, self).__init__(**kwargs)
+        self.name = "Failover"
+
+    def language(
+        self,
+        code=None,
+        tts_provider=None,
+        voice=None,
+        transcription_provider=None,
+        speech_model=None,
+        hints=None,
+        asr_smart_format=None,
+        tts_text_normalization=None,
+        tts_language_text_normalization=None,
+        **kwargs
+    ):
+        """
+        Create a <Language> element
+
+        :param code: Language code of this language setting is for
+        :param tts_provider: Provider to be used for text-to-speech of this language
+        :param voice: Voice to be used for text-to-speech of this language
+        :param transcription_provider: Provider to be used for transcription of this language
+        :param speech_model: Speech model to be used for transcription of this language
+        :param hints: Phrases to help better accuracy in speech recognition of this language
+        :param asr_smart_format: Whether smart formatting should be applied to transcripts of this language
+        :param tts_text_normalization: Text normalization for text-to-speech of this language. The value can be auto, on, or off
+        :param tts_language_text_normalization: Whether language-specific text normalization should be applied for text-to-speech of this language
+        :param kwargs: additional attributes
+
+        :returns: <Language> element
+        """
+        return self.nest(
+            Language(
+                code=code,
+                tts_provider=tts_provider,
+                voice=voice,
+                transcription_provider=transcription_provider,
+                speech_model=speech_model,
+                hints=hints,
+                asr_smart_format=asr_smart_format,
+                tts_text_normalization=tts_text_normalization,
+                tts_language_text_normalization=tts_language_text_normalization,
+                **kwargs
+            )
+        )
 
 
 class Language(TwiML):
