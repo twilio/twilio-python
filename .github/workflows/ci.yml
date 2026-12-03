@@ -54,6 +54,19 @@ jobs:
         with:
           python-version: ${{ matrix.python-version }}
 
+      # TEMP: list which Django versions Artifactory serves; drop before merge
+      - name: Probe Django on Artifactory
+        continue-on-error: true
+        run: |
+          python --version
+          for v in 4.2.30 5.1.15 5.2.16 5.2.17 5.2.18 5.2.19 5.2.20; do
+            if pip download "django==$v" --no-deps -d /tmp/dj-probe > /tmp/probe.log 2>&1; then
+              echo "django==$v: AVAILABLE"
+            else
+              echo "django==$v: $(grep -oE 'blocked by jfrog[^{]*|HTTP error 403|No matching distribution' /tmp/probe.log | head -1)"
+            fi
+          done
+
       - name: Install dependencies
         run: |
           pip install virtualenv --upgrade
