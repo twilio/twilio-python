@@ -7,7 +7,8 @@ flake8
 wheel>=0.22.0
 cryptography
 recommonmark
-django
+django>=5.2.20; python_version >= "3.12"
+django<5.2; python_version < "3.12"
 multidict
 pyngrok
 black
