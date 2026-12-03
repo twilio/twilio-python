@@ -87,6 +87,14 @@ class ContentInstance(InstanceResource):
         :ivar code:
         :ivar webview_size:
         :ivar digitable_line:
+        :ivar latitude:
+        :ivar longitude:
+        :ivar label:
+        :ivar start_time: RFC 3339 timestamp, for CALENDAR_EVENT (RCS only).
+        :ivar end_time: RFC 3339 timestamp, for CALENDAR_EVENT (RCS only).
+        :ivar event_title:
+        :ivar event_description:
+        :ivar fallback_url:
         """
 
         def __init__(self, payload: Dict[str, Any]):
@@ -101,6 +109,14 @@ class ContentInstance(InstanceResource):
                 payload.get("webview_size")
             )
             self.digitable_line: Optional[str] = payload.get("digitable_line")
+            self.latitude: Optional[str] = payload.get("latitude")
+            self.longitude: Optional[str] = payload.get("longitude")
+            self.label: Optional[str] = payload.get("label")
+            self.start_time: Optional[str] = payload.get("startTime")
+            self.end_time: Optional[str] = payload.get("endTime")
+            self.event_title: Optional[str] = payload.get("eventTitle")
+            self.event_description: Optional[str] = payload.get("eventDescription")
+            self.fallback_url: Optional[str] = payload.get("fallbackURL")
 
         def to_dict(self):
             return {
@@ -112,6 +128,14 @@ class ContentInstance(InstanceResource):
                 "code": self.code,
                 "webview_size": self.webview_size,
                 "digitable_line": self.digitable_line,
+                "latitude": self.latitude,
+                "longitude": self.longitude,
+                "label": self.label,
+                "startTime": self.start_time,
+                "endTime": self.end_time,
+                "eventTitle": self.event_title,
+                "eventDescription": self.event_description,
+                "fallbackURL": self.fallback_url,
             }
 
     class CarouselAction(object):
@@ -971,6 +995,9 @@ class ContentInstance(InstanceResource):
         PIX = "PIX"
         BOLETO = "BOLETO"
         PAYMENT_LINK = "PAYMENT_LINK"
+        REQUEST_LOCATION = "REQUEST_LOCATION"
+        VIEW_LOCATION = "VIEW_LOCATION"
+        CALENDAR_EVENT = "CALENDAR_EVENT"
 
     class CarouselActionType(object):
         URL = "URL"
@@ -1252,6 +1279,14 @@ class ContentContext(InstanceContext):
         :ivar code:
         :ivar webview_size:
         :ivar digitable_line:
+        :ivar latitude:
+        :ivar longitude:
+        :ivar label:
+        :ivar start_time: RFC 3339 timestamp, for CALENDAR_EVENT (RCS only).
+        :ivar end_time: RFC 3339 timestamp, for CALENDAR_EVENT (RCS only).
+        :ivar event_title:
+        :ivar event_description:
+        :ivar fallback_url:
         """
 
         def __init__(self, payload: Dict[str, Any]):
@@ -1266,6 +1301,14 @@ class ContentContext(InstanceContext):
                 payload.get("webview_size")
             )
             self.digitable_line: Optional[str] = payload.get("digitable_line")
+            self.latitude: Optional[str] = payload.get("latitude")
+            self.longitude: Optional[str] = payload.get("longitude")
+            self.label: Optional[str] = payload.get("label")
+            self.start_time: Optional[str] = payload.get("startTime")
+            self.end_time: Optional[str] = payload.get("endTime")
+            self.event_title: Optional[str] = payload.get("eventTitle")
+            self.event_description: Optional[str] = payload.get("eventDescription")
+            self.fallback_url: Optional[str] = payload.get("fallbackURL")
 
         def to_dict(self):
             return {
@@ -1277,6 +1320,14 @@ class ContentContext(InstanceContext):
                 "code": self.code,
                 "webview_size": self.webview_size,
                 "digitable_line": self.digitable_line,
+                "latitude": self.latitude,
+                "longitude": self.longitude,
+                "label": self.label,
+                "startTime": self.start_time,
+                "endTime": self.end_time,
+                "eventTitle": self.event_title,
+                "eventDescription": self.event_description,
+                "fallbackURL": self.fallback_url,
             }
 
     class CarouselAction(object):
@@ -2506,6 +2557,14 @@ class ContentList(ListResource):
         :ivar code:
         :ivar webview_size:
         :ivar digitable_line:
+        :ivar latitude:
+        :ivar longitude:
+        :ivar label:
+        :ivar start_time: RFC 3339 timestamp, for CALENDAR_EVENT (RCS only).
+        :ivar end_time: RFC 3339 timestamp, for CALENDAR_EVENT (RCS only).
+        :ivar event_title:
+        :ivar event_description:
+        :ivar fallback_url:
         """
 
         def __init__(self, payload: Dict[str, Any]):
@@ -2520,6 +2579,14 @@ class ContentList(ListResource):
                 payload.get("webview_size")
             )
             self.digitable_line: Optional[str] = payload.get("digitable_line")
+            self.latitude: Optional[str] = payload.get("latitude")
+            self.longitude: Optional[str] = payload.get("longitude")
+            self.label: Optional[str] = payload.get("label")
+            self.start_time: Optional[str] = payload.get("startTime")
+            self.end_time: Optional[str] = payload.get("endTime")
+            self.event_title: Optional[str] = payload.get("eventTitle")
+            self.event_description: Optional[str] = payload.get("eventDescription")
+            self.fallback_url: Optional[str] = payload.get("fallbackURL")
 
         def to_dict(self):
             return {
@@ -2531,6 +2598,14 @@ class ContentList(ListResource):
                 "code": self.code,
                 "webview_size": self.webview_size,
                 "digitable_line": self.digitable_line,
+                "latitude": self.latitude,
+                "longitude": self.longitude,
+                "label": self.label,
+                "startTime": self.start_time,
+                "endTime": self.end_time,
+                "eventTitle": self.event_title,
+                "eventDescription": self.event_description,
+                "fallbackURL": self.fallback_url,
             }
 
     class CarouselAction(object):

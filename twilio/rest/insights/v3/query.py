@@ -54,12 +54,18 @@ class QueryList(ListResource):
     class InsightsQueryRequest(object):
         """
         :ivar domain: The business domain to execute the query against
+        :ivar properties:
         :ivar query:
         """
 
         def __init__(self, payload: Dict[str, Any]):
 
             self.domain: Optional[str] = payload.get("domain")
+            self.properties: Optional[QueryList.InsightsQueryRequestProperties] = (
+                QueryList.InsightsQueryRequestProperties(payload.get("properties"))
+                if isinstance(payload.get("properties"), dict)
+                else payload.get("properties")
+            )
             self.query: Optional[QueryList.QueryDefinition] = (
                 QueryList.QueryDefinition(payload.get("query"))
                 if isinstance(payload.get("query"), dict)
@@ -69,7 +75,24 @@ class QueryList(ListResource):
         def to_dict(self):
             return {
                 "domain": self.domain,
+                "properties": (
+                    self.properties.to_dict() if self.properties is not None else None
+                ),
                 "query": self.query.to_dict() if self.query is not None else None,
+            }
+
+    class InsightsQueryRequestProperties(object):
+        """
+        :ivar timezone: Optional IANA timezone identifier used to evaluate and group time-based fields. Defaults to `UTC`.
+        """
+
+        def __init__(self, payload: Dict[str, Any]):
+
+            self.timezone: Optional[str] = payload.get("timezone")
+
+        def to_dict(self):
+            return {
+                "timezone": self.timezone,
             }
 
     class QueryDefinition(object):

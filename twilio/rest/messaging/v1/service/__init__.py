@@ -1588,6 +1588,8 @@ class ServiceList(ListResource):
 
     def stream(
         self,
+        friendly_name_query: Union[str, object] = values.unset,
+        sender_sid_query: Union[str, object] = values.unset,
         limit: Optional[int] = None,
         page_size: Optional[int] = None,
     ) -> Iterator[ServiceInstance]:
@@ -1597,6 +1599,8 @@ class ServiceList(ListResource):
         is reached.
         The results are returned as a generator, so this operation is memory efficient.
 
+        :param str friendly_name_query: Optional case-insensitive filter on the Messaging Service friendly name, between 3 and 255 characters; returns an empty list if none match. Matches any substring of the name. Not supported for accounts with 100,000 or more Messaging Services; those requests are rejected with a 400.
+        :param str sender_sid_query: Optional filter returning only the Messaging Service the given sender is currently associated with; returns an empty list if the sender is not associated with any service. Accepts a Phone Number (PN), Short Code (SC), Alpha Sender (AI), or Channel Sender (XE) sid.
         :param limit: Upper limit for the number of records to return. stream()
                       guarantees to never return more than limit.  Default is no limit
         :param page_size: Number of records to fetch per request, when not set will use
@@ -1607,12 +1611,18 @@ class ServiceList(ListResource):
         :returns: Generator that will yield up to limit results
         """
         limits = self._version.read_limits(limit, page_size)
-        page = self.page(page_size=limits["page_size"])
+        page = self.page(
+            friendly_name_query=friendly_name_query,
+            sender_sid_query=sender_sid_query,
+            page_size=limits["page_size"],
+        )
 
         return self._version.stream(page, limits["limit"])
 
     async def stream_async(
         self,
+        friendly_name_query: Union[str, object] = values.unset,
+        sender_sid_query: Union[str, object] = values.unset,
         limit: Optional[int] = None,
         page_size: Optional[int] = None,
     ) -> AsyncIterator[ServiceInstance]:
@@ -1622,6 +1632,8 @@ class ServiceList(ListResource):
         is reached.
         The results are returned as a generator, so this operation is memory efficient.
 
+        :param str friendly_name_query: Optional case-insensitive filter on the Messaging Service friendly name, between 3 and 255 characters; returns an empty list if none match. Matches any substring of the name. Not supported for accounts with 100,000 or more Messaging Services; those requests are rejected with a 400.
+        :param str sender_sid_query: Optional filter returning only the Messaging Service the given sender is currently associated with; returns an empty list if the sender is not associated with any service. Accepts a Phone Number (PN), Short Code (SC), Alpha Sender (AI), or Channel Sender (XE) sid.
         :param limit: Upper limit for the number of records to return. stream()
                       guarantees to never return more than limit.  Default is no limit
         :param page_size: Number of records to fetch per request, when not set will use
@@ -1632,12 +1644,18 @@ class ServiceList(ListResource):
         :returns: Generator that will yield up to limit results
         """
         limits = self._version.read_limits(limit, page_size)
-        page = await self.page_async(page_size=limits["page_size"])
+        page = await self.page_async(
+            friendly_name_query=friendly_name_query,
+            sender_sid_query=sender_sid_query,
+            page_size=limits["page_size"],
+        )
 
         return self._version.stream_async(page, limits["limit"])
 
     def stream_with_http_info(
         self,
+        friendly_name_query: Union[str, object] = values.unset,
+        sender_sid_query: Union[str, object] = values.unset,
         limit: Optional[int] = None,
         page_size: Optional[int] = None,
     ) -> tuple:
@@ -1645,6 +1663,8 @@ class ServiceList(ListResource):
         Streams ServiceInstance and returns headers from first page
 
 
+        :param str friendly_name_query: Optional case-insensitive filter on the Messaging Service friendly name, between 3 and 255 characters; returns an empty list if none match. Matches any substring of the name. Not supported for accounts with 100,000 or more Messaging Services; those requests are rejected with a 400.
+        :param str sender_sid_query: Optional filter returning only the Messaging Service the given sender is currently associated with; returns an empty list if the sender is not associated with any service. Accepts a Phone Number (PN), Short Code (SC), Alpha Sender (AI), or Channel Sender (XE) sid.
         :param limit: Upper limit for the number of records to return. stream()
                       guarantees to never return more than limit.  Default is no limit
         :param page_size: Number of records to fetch per request, when not set will use
@@ -1655,13 +1675,19 @@ class ServiceList(ListResource):
         :returns: tuple of (generator, status_code, headers) where generator yields instances
         """
         limits = self._version.read_limits(limit, page_size)
-        page_response = self.page_with_http_info(page_size=limits["page_size"])
+        page_response = self.page_with_http_info(
+            friendly_name_query=friendly_name_query,
+            sender_sid_query=sender_sid_query,
+            page_size=limits["page_size"],
+        )
 
         generator = self._version.stream(page_response.data, limits["limit"])
         return (generator, page_response.status_code, page_response.headers)
 
     async def stream_with_http_info_async(
         self,
+        friendly_name_query: Union[str, object] = values.unset,
+        sender_sid_query: Union[str, object] = values.unset,
         limit: Optional[int] = None,
         page_size: Optional[int] = None,
     ) -> tuple:
@@ -1669,6 +1695,8 @@ class ServiceList(ListResource):
         Asynchronously streams ServiceInstance and returns headers from first page
 
 
+        :param str friendly_name_query: Optional case-insensitive filter on the Messaging Service friendly name, between 3 and 255 characters; returns an empty list if none match. Matches any substring of the name. Not supported for accounts with 100,000 or more Messaging Services; those requests are rejected with a 400.
+        :param str sender_sid_query: Optional filter returning only the Messaging Service the given sender is currently associated with; returns an empty list if the sender is not associated with any service. Accepts a Phone Number (PN), Short Code (SC), Alpha Sender (AI), or Channel Sender (XE) sid.
         :param limit: Upper limit for the number of records to return. stream()
                       guarantees to never return more than limit.  Default is no limit
         :param page_size: Number of records to fetch per request, when not set will use
@@ -1680,7 +1708,9 @@ class ServiceList(ListResource):
         """
         limits = self._version.read_limits(limit, page_size)
         page_response = await self.page_with_http_info_async(
-            page_size=limits["page_size"]
+            friendly_name_query=friendly_name_query,
+            sender_sid_query=sender_sid_query,
+            page_size=limits["page_size"],
         )
 
         generator = self._version.stream_async(page_response.data, limits["limit"])
@@ -1688,6 +1718,8 @@ class ServiceList(ListResource):
 
     def list(
         self,
+        friendly_name_query: Union[str, object] = values.unset,
+        sender_sid_query: Union[str, object] = values.unset,
         limit: Optional[int] = None,
         page_size: Optional[int] = None,
     ) -> List[ServiceInstance]:
@@ -1696,6 +1728,8 @@ class ServiceList(ListResource):
         Unlike stream(), this operation is eager and will load `limit` records into
         memory before returning.
 
+        :param str friendly_name_query: Optional case-insensitive filter on the Messaging Service friendly name, between 3 and 255 characters; returns an empty list if none match. Matches any substring of the name. Not supported for accounts with 100,000 or more Messaging Services; those requests are rejected with a 400.
+        :param str sender_sid_query: Optional filter returning only the Messaging Service the given sender is currently associated with; returns an empty list if the sender is not associated with any service. Accepts a Phone Number (PN), Short Code (SC), Alpha Sender (AI), or Channel Sender (XE) sid.
         :param limit: Upper limit for the number of records to return. list() guarantees
                       never to return more than limit.  Default is no limit
         :param page_size: Number of records to fetch per request, when not set will use
@@ -1708,6 +1742,8 @@ class ServiceList(ListResource):
 
         return list(
             self.stream(
+                friendly_name_query=friendly_name_query,
+                sender_sid_query=sender_sid_query,
                 limit=limit,
                 page_size=page_size,
             )
@@ -1715,6 +1751,8 @@ class ServiceList(ListResource):
 
     async def list_async(
         self,
+        friendly_name_query: Union[str, object] = values.unset,
+        sender_sid_query: Union[str, object] = values.unset,
         limit: Optional[int] = None,
         page_size: Optional[int] = None,
     ) -> List[ServiceInstance]:
@@ -1723,6 +1761,8 @@ class ServiceList(ListResource):
         Unlike stream(), this operation is eager and will load `limit` records into
         memory before returning.
 
+        :param str friendly_name_query: Optional case-insensitive filter on the Messaging Service friendly name, between 3 and 255 characters; returns an empty list if none match. Matches any substring of the name. Not supported for accounts with 100,000 or more Messaging Services; those requests are rejected with a 400.
+        :param str sender_sid_query: Optional filter returning only the Messaging Service the given sender is currently associated with; returns an empty list if the sender is not associated with any service. Accepts a Phone Number (PN), Short Code (SC), Alpha Sender (AI), or Channel Sender (XE) sid.
         :param limit: Upper limit for the number of records to return. list() guarantees
                       never to return more than limit.  Default is no limit
         :param page_size: Number of records to fetch per request, when not set will use
@@ -1736,6 +1776,8 @@ class ServiceList(ListResource):
         return [
             record
             async for record in await self.stream_async(
+                friendly_name_query=friendly_name_query,
+                sender_sid_query=sender_sid_query,
                 limit=limit,
                 page_size=page_size,
             )
@@ -1743,6 +1785,8 @@ class ServiceList(ListResource):
 
     def list_with_http_info(
         self,
+        friendly_name_query: Union[str, object] = values.unset,
+        sender_sid_query: Union[str, object] = values.unset,
         limit: Optional[int] = None,
         page_size: Optional[int] = None,
     ) -> ApiResponse:
@@ -1750,6 +1794,8 @@ class ServiceList(ListResource):
         Lists ServiceInstance and returns headers from first page
 
 
+        :param str friendly_name_query: Optional case-insensitive filter on the Messaging Service friendly name, between 3 and 255 characters; returns an empty list if none match. Matches any substring of the name. Not supported for accounts with 100,000 or more Messaging Services; those requests are rejected with a 400.
+        :param str sender_sid_query: Optional filter returning only the Messaging Service the given sender is currently associated with; returns an empty list if the sender is not associated with any service. Accepts a Phone Number (PN), Short Code (SC), Alpha Sender (AI), or Channel Sender (XE) sid.
         :param limit: Upper limit for the number of records to return. list() guarantees
                       never to return more than limit.  Default is no limit
         :param page_size: Number of records to fetch per request, when not set will use
@@ -1760,6 +1806,8 @@ class ServiceList(ListResource):
         :returns: ApiResponse with list of instances, status code, and headers
         """
         generator, status_code, headers = self.stream_with_http_info(
+            friendly_name_query=friendly_name_query,
+            sender_sid_query=sender_sid_query,
             limit=limit,
             page_size=page_size,
         )
@@ -1768,6 +1816,8 @@ class ServiceList(ListResource):
 
     async def list_with_http_info_async(
         self,
+        friendly_name_query: Union[str, object] = values.unset,
+        sender_sid_query: Union[str, object] = values.unset,
         limit: Optional[int] = None,
         page_size: Optional[int] = None,
     ) -> ApiResponse:
@@ -1775,6 +1825,8 @@ class ServiceList(ListResource):
         Asynchronously lists ServiceInstance and returns headers from first page
 
 
+        :param str friendly_name_query: Optional case-insensitive filter on the Messaging Service friendly name, between 3 and 255 characters; returns an empty list if none match. Matches any substring of the name. Not supported for accounts with 100,000 or more Messaging Services; those requests are rejected with a 400.
+        :param str sender_sid_query: Optional filter returning only the Messaging Service the given sender is currently associated with; returns an empty list if the sender is not associated with any service. Accepts a Phone Number (PN), Short Code (SC), Alpha Sender (AI), or Channel Sender (XE) sid.
         :param limit: Upper limit for the number of records to return. list() guarantees
                       never to return more than limit.  Default is no limit
         :param page_size: Number of records to fetch per request, when not set will use
@@ -1785,6 +1837,8 @@ class ServiceList(ListResource):
         :returns: ApiResponse with list of instances, status code, and headers
         """
         generator, status_code, headers = await self.stream_with_http_info_async(
+            friendly_name_query=friendly_name_query,
+            sender_sid_query=sender_sid_query,
             limit=limit,
             page_size=page_size,
         )
@@ -1793,6 +1847,8 @@ class ServiceList(ListResource):
 
     def page(
         self,
+        friendly_name_query: Union[str, object] = values.unset,
+        sender_sid_query: Union[str, object] = values.unset,
         page_token: Union[str, object] = values.unset,
         page_number: Union[int, object] = values.unset,
         page_size: Union[int, object] = values.unset,
@@ -1801,6 +1857,8 @@ class ServiceList(ListResource):
         Retrieve a single page of ServiceInstance records from the API.
         Request is executed immediately
 
+        :param friendly_name_query: Optional case-insensitive filter on the Messaging Service friendly name, between 3 and 255 characters; returns an empty list if none match. Matches any substring of the name. Not supported for accounts with 100,000 or more Messaging Services; those requests are rejected with a 400.
+        :param sender_sid_query: Optional filter returning only the Messaging Service the given sender is currently associated with; returns an empty list if the sender is not associated with any service. Accepts a Phone Number (PN), Short Code (SC), Alpha Sender (AI), or Channel Sender (XE) sid.
         :param page_token: PageToken provided by the API
         :param page_number: Page Number, this value is simply for client state
         :param page_size: Number of records to return, defaults to 50
@@ -1809,6 +1867,8 @@ class ServiceList(ListResource):
         """
         data = values.of(
             {
+                "FriendlyNameQuery": friendly_name_query,
+                "SenderSidQuery": sender_sid_query,
                 "PageToken": page_token,
                 "Page": page_number,
                 "PageSize": page_size,
@@ -1826,6 +1886,8 @@ class ServiceList(ListResource):
 
     async def page_async(
         self,
+        friendly_name_query: Union[str, object] = values.unset,
+        sender_sid_query: Union[str, object] = values.unset,
         page_token: Union[str, object] = values.unset,
         page_number: Union[int, object] = values.unset,
         page_size: Union[int, object] = values.unset,
@@ -1834,6 +1896,8 @@ class ServiceList(ListResource):
         Asynchronously retrieve a single page of ServiceInstance records from the API.
         Request is executed immediately
 
+        :param friendly_name_query: Optional case-insensitive filter on the Messaging Service friendly name, between 3 and 255 characters; returns an empty list if none match. Matches any substring of the name. Not supported for accounts with 100,000 or more Messaging Services; those requests are rejected with a 400.
+        :param sender_sid_query: Optional filter returning only the Messaging Service the given sender is currently associated with; returns an empty list if the sender is not associated with any service. Accepts a Phone Number (PN), Short Code (SC), Alpha Sender (AI), or Channel Sender (XE) sid.
         :param page_token: PageToken provided by the API
         :param page_number: Page Number, this value is simply for client state
         :param page_size: Number of records to return, defaults to 50
@@ -1842,6 +1906,8 @@ class ServiceList(ListResource):
         """
         data = values.of(
             {
+                "FriendlyNameQuery": friendly_name_query,
+                "SenderSidQuery": sender_sid_query,
                 "PageToken": page_token,
                 "Page": page_number,
                 "PageSize": page_size,
@@ -1859,6 +1925,8 @@ class ServiceList(ListResource):
 
     def page_with_http_info(
         self,
+        friendly_name_query: Union[str, object] = values.unset,
+        sender_sid_query: Union[str, object] = values.unset,
         page_token: Union[str, object] = values.unset,
         page_number: Union[int, object] = values.unset,
         page_size: Union[int, object] = values.unset,
@@ -1867,6 +1935,8 @@ class ServiceList(ListResource):
         Retrieve a single page with response metadata
 
 
+        :param friendly_name_query: Optional case-insensitive filter on the Messaging Service friendly name, between 3 and 255 characters; returns an empty list if none match. Matches any substring of the name. Not supported for accounts with 100,000 or more Messaging Services; those requests are rejected with a 400.
+        :param sender_sid_query: Optional filter returning only the Messaging Service the given sender is currently associated with; returns an empty list if the sender is not associated with any service. Accepts a Phone Number (PN), Short Code (SC), Alpha Sender (AI), or Channel Sender (XE) sid.
         :param page_token: PageToken provided by the API
         :param page_number: Page Number, this value is simply for client state
         :param page_size: Number of records to return, defaults to 50
@@ -1875,6 +1945,8 @@ class ServiceList(ListResource):
         """
         data = values.of(
             {
+                "FriendlyNameQuery": friendly_name_query,
+                "SenderSidQuery": sender_sid_query,
                 "PageToken": page_token,
                 "Page": page_number,
                 "PageSize": page_size,
@@ -1893,6 +1965,8 @@ class ServiceList(ListResource):
 
     async def page_with_http_info_async(
         self,
+        friendly_name_query: Union[str, object] = values.unset,
+        sender_sid_query: Union[str, object] = values.unset,
         page_token: Union[str, object] = values.unset,
         page_number: Union[int, object] = values.unset,
         page_size: Union[int, object] = values.unset,
@@ -1901,6 +1975,8 @@ class ServiceList(ListResource):
         Asynchronously retrieve a single page with response metadata
 
 
+        :param friendly_name_query: Optional case-insensitive filter on the Messaging Service friendly name, between 3 and 255 characters; returns an empty list if none match. Matches any substring of the name. Not supported for accounts with 100,000 or more Messaging Services; those requests are rejected with a 400.
+        :param sender_sid_query: Optional filter returning only the Messaging Service the given sender is currently associated with; returns an empty list if the sender is not associated with any service. Accepts a Phone Number (PN), Short Code (SC), Alpha Sender (AI), or Channel Sender (XE) sid.
         :param page_token: PageToken provided by the API
         :param page_number: Page Number, this value is simply for client state
         :param page_size: Number of records to return, defaults to 50
@@ -1909,6 +1985,8 @@ class ServiceList(ListResource):
         """
         data = values.of(
             {
+                "FriendlyNameQuery": friendly_name_query,
+                "SenderSidQuery": sender_sid_query,
                 "PageToken": page_token,
                 "Page": page_number,
                 "PageSize": page_size,
