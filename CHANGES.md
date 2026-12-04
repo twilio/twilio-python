@@ -3,6 +3,12 @@ twilio-python Changelog
 
 Here you can see the full list of changes between each twilio-python release.
 
+[2026-12-04] Version 9.14.1
+---------------------------
+**Library - Test**
+- [PR #997](https://github.com/twilio/twilio-python/pull/997): require django>=5.2.20 so 3.10/3.11 avoid blocked 5.2.16. Thanks to [@shrutiburman](https://github.com/shrutiburman)!
+
+
 [2026-12-03] Version 9.14.0
 ---------------------------
 **Twiml**
