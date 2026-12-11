@@ -106,6 +106,8 @@ class TwiML(object):
 
             if isinstance(value, bool):
                 el.set(a, str(value).lower())
+            elif isinstance(value, list):
+                el.set(a, " ".join(str(item) for item in value))
             else:
                 el.set(a, str(value))
 
