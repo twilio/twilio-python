@@ -101,7 +101,8 @@ class RequestValidator(object):
         """Compute the signature for a given request
 
         :param uri: full URI that Twilio requested on your server
-        :param params: post vars that Twilio sent with the request
+        :param params: post vars that Twilio sent with the request; a plain dict may
+            map each name to a single value or to a list of values
         :param str algorithm: HMAC_SHA1 (default) or HMAC_SHA256
 
         :returns: The computed signature
@@ -135,8 +136,10 @@ class RequestValidator(object):
                 # Support QueryDict used by Django.
                 return param_dict.getlist(param_name)
             except AttributeError:
-                # Fallback to a standard dict.
-                return [param_dict[param_name]]
+                # Fallback to a standard dict, whose value is either a single
+                # value or a list of values (as returned by urllib.parse.parse_qs).
+                value = param_dict[param_name]
+                return value if isinstance(value, list) else [value]
 
     def compute_hash(self, body):
         computed = sha256(body.encode("utf-8")).hexdigest()
@@ -147,7 +150,9 @@ class RequestValidator(object):
         """Validate a request from Twilio
 
         :param uri: full URI that Twilio requested on your server
-        :param params: dictionary of POST variables or string of POST body for JSON requests
+        :param params: dictionary of POST variables or string of POST body for JSON
+            requests; a plain dict may map each name to a single value or to a list
+            of values
         :param signature: expected signature in HTTP X-Twilio-Signature header
         :param str algorithm: HMAC_SHA1 (default) or HMAC_SHA256, see
             :func:`get_signature_algorithm`. An unsupported algorithm fails validation
