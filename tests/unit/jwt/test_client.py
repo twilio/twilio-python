@@ -92,6 +92,22 @@ class ClientCapabilityTokenTest(unittest.TestCase):
         self.assertEqual(token.payload["iss"], "AC123")
         self.assertGreaterEqual(token.payload["exp"], self.now())
 
+    def test_valid_until_overrides_ttl(self):
+        valid_until = self.now() + 10000
+        token = ClientCapabilityToken("AC123", "XXXXX", valid_until=valid_until)
+
+        self.assertEqual(token.valid_until, valid_until)
+        self.assertEqual(token.payload["exp"], valid_until)
+
+        result = Jwt.from_jwt(token.to_jwt(), "XXXXX")
+        self.assertEqual(result.valid_until, valid_until)
+
+    def test_default_expiration_uses_ttl(self):
+        token = ClientCapabilityToken("AC123", "XXXXX", ttl=10000)
+
+        self.assertIsNone(token.valid_until)
+        self.assertAlmostEqual(self.now() + 10000, token.payload["exp"], delta=5)
+
     def test_pass_scopes_in_constructor(self):
         token = ClientCapabilityToken(
             "AC123",
