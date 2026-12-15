@@ -8,6 +8,7 @@ from multidict import MultiDict
 import base64
 import hashlib
 import hmac
+from urllib.parse import parse_qs
 
 from twilio.request_validator import (
     HMAC_SHA1,
@@ -76,6 +77,36 @@ class ValidationTest(unittest.TestCase):
         )
         signature = self.validator.compute_signature(self.uri, params)
         assert signature == expected
+
+    def test_compute_signature_duplicate_plain_dict(self):
+        expected = self.duplicate_expected
+        params = {
+            "Sid": ["CA123"],
+            "SidAccount": ["AC123"],
+            "Digits": ["5678", "1234", "1234"],  # Sorted, duplicates removed.
+        }
+        signature = self.validator.compute_signature(self.uri, params)
+        assert signature == expected
+
+    def test_compute_signature_plain_dict_list_values(self):
+        params = {name: [value] for name, value in self.params.items()}
+        signature = self.validator.compute_signature(self.uri, params)
+        assert signature == self.expected
+
+    def test_compute_signature_plain_dict_mixed_values(self):
+        params = {
+            name: value if index % 2 else [value]
+            for index, (name, value) in enumerate(self.params.items())
+        }
+        signature = self.validator.compute_signature(self.uri, params)
+        assert signature == self.expected
+
+    def test_validation_plain_dict_from_parse_qs(self):
+        params = parse_qs(
+            "Sid=CA123&SidAccount=AC123&Digits=5678&Digits=1234&Digits=1234"
+        )
+        assert self.validator.validate(self.uri, params, self.duplicate_expected)
+        assert not self.validator.validate(self.uri, params, self.expected)
 
     def test_validation(self):
         assert self.validator.validate(self.uri, self.params, self.expected)
