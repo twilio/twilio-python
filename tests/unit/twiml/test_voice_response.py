@@ -503,6 +503,29 @@ class TestDial(TwilioTest):
             "</Dial></Response>"
         )
 
+    def test_add_number_status_callback_event_list(self):
+        """add a number to a dial with status callback events as a list"""
+        d = Dial()
+        d.number(
+            "1231231234",
+            status_callback="http://example.com",
+            status_callback_event=[
+                "initiated",
+                "ringing",
+                "answered",
+                "completed",
+            ],
+        )
+
+        r = VoiceResponse()
+        r.append(d)
+
+        assert (
+            self.strip(r) == '<?xml version="1.0" encoding="UTF-8"?><Response><Dial>'
+            '<Number statusCallback="http://example.com" statusCallbackEvent="initiated ringing answered completed">1231231234</Number>'
+            "</Dial></Response>"
+        )
+
     def test_add_conference(self):
         """add a conference to a dial"""
         d = Dial()
@@ -565,6 +588,16 @@ class TestGather(TwilioTest):
         assert (
             self.strip(r)
             == '<?xml version="1.0" encoding="UTF-8"?><Response><Gather /></Response>'
+        )
+
+    def test_input_list(self):
+        """a gather with its input types given as a list"""
+        r = VoiceResponse()
+        r.gather(input=["speech", "dtmf"])
+
+        assert (
+            self.strip(r)
+            == '<?xml version="1.0" encoding="UTF-8"?><Response><Gather input="speech dtmf" /></Response>'
         )
 
     def test_gather_say(self):
