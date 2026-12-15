@@ -23,6 +23,8 @@ class ClientCapabilityToken(Jwt):
                                visible to the user of the token.
         :param int nbf: Time in secs from epic before which this token is considered invalid.
         :param int ttl: the amount of time in seconds from generation that this token is valid for.
+        :param int valid_until: Time in secs since epoch this token is valid for.
+                               Overrides ttl if provided.
         :param kwargs:
 
 
@@ -34,7 +36,7 @@ class ClientCapabilityToken(Jwt):
             issuer=account_sid,
             nbf=nbf,
             ttl=ttl,
-            valid_until=None,
+            valid_until=valid_until,
         )
 
         self.account_sid = account_sid
