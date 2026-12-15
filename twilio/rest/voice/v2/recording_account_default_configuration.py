@@ -60,6 +60,7 @@ class RecordingAccountDefaultConfigurationInstance(InstanceResource):
         :ivar call_recording_status_callback:
         :ivar conference_recording_status_callback:
         :ivar features: The features to apply to this recording.
+        :ivar media_transformations: The media transformations to apply to this recording.
         """
 
         def __init__(self, payload: Dict[str, Any]):
@@ -106,6 +107,22 @@ class RecordingAccountDefaultConfigurationInstance(InstanceResource):
                 if payload.get("features") is not None
                 else None
             )
+            self.media_transformations: Optional[
+                List[RecordingList.VoiceV2ConfigurationRecordingMediaTransformation]
+            ] = (
+                [
+                    (
+                        RecordingList.VoiceV2ConfigurationRecordingMediaTransformation(
+                            item
+                        )
+                        if isinstance(item, dict)
+                        else item
+                    )
+                    for item in payload.get("mediaTransformations")
+                ]
+                if payload.get("mediaTransformations") is not None
+                else None
+            )
 
         def to_dict(self):
             return {
@@ -128,6 +145,14 @@ class RecordingAccountDefaultConfigurationInstance(InstanceResource):
                 "features": (
                     [features.to_dict() for features in self.features]
                     if self.features is not None
+                    else None
+                ),
+                "mediaTransformations": (
+                    [
+                        media_transformations.to_dict()
+                        for media_transformations in self.media_transformations
+                    ]
+                    if self.media_transformations is not None
                     else None
                 ),
             }
@@ -433,6 +458,7 @@ class RecordingAccountDefaultConfigurationContext(InstanceContext):
         :ivar call_recording_status_callback:
         :ivar conference_recording_status_callback:
         :ivar features: The features to apply to this recording.
+        :ivar media_transformations: The media transformations to apply to this recording.
         """
 
         def __init__(self, payload: Dict[str, Any]):
@@ -479,6 +505,22 @@ class RecordingAccountDefaultConfigurationContext(InstanceContext):
                 if payload.get("features") is not None
                 else None
             )
+            self.media_transformations: Optional[
+                List[RecordingList.VoiceV2ConfigurationRecordingMediaTransformation]
+            ] = (
+                [
+                    (
+                        RecordingList.VoiceV2ConfigurationRecordingMediaTransformation(
+                            item
+                        )
+                        if isinstance(item, dict)
+                        else item
+                    )
+                    for item in payload.get("mediaTransformations")
+                ]
+                if payload.get("mediaTransformations") is not None
+                else None
+            )
 
         def to_dict(self):
             return {
@@ -501,6 +543,14 @@ class RecordingAccountDefaultConfigurationContext(InstanceContext):
                 "features": (
                     [features.to_dict() for features in self.features]
                     if self.features is not None
+                    else None
+                ),
+                "mediaTransformations": (
+                    [
+                        media_transformations.to_dict()
+                        for media_transformations in self.media_transformations
+                    ]
+                    if self.media_transformations is not None
                     else None
                 ),
             }
@@ -965,6 +1015,7 @@ class RecordingAccountDefaultConfigurationList(ListResource):
         :ivar call_recording_status_callback:
         :ivar conference_recording_status_callback:
         :ivar features: The features to apply to this recording.
+        :ivar media_transformations: The media transformations to apply to this recording.
         """
 
         def __init__(self, payload: Dict[str, Any]):
@@ -1011,6 +1062,22 @@ class RecordingAccountDefaultConfigurationList(ListResource):
                 if payload.get("features") is not None
                 else None
             )
+            self.media_transformations: Optional[
+                List[RecordingList.VoiceV2ConfigurationRecordingMediaTransformation]
+            ] = (
+                [
+                    (
+                        RecordingList.VoiceV2ConfigurationRecordingMediaTransformation(
+                            item
+                        )
+                        if isinstance(item, dict)
+                        else item
+                    )
+                    for item in payload.get("mediaTransformations")
+                ]
+                if payload.get("mediaTransformations") is not None
+                else None
+            )
 
         def to_dict(self):
             return {
@@ -1033,6 +1100,14 @@ class RecordingAccountDefaultConfigurationList(ListResource):
                 "features": (
                     [features.to_dict() for features in self.features]
                     if self.features is not None
+                    else None
+                ),
+                "mediaTransformations": (
+                    [
+                        media_transformations.to_dict()
+                        for media_transformations in self.media_transformations
+                    ]
+                    if self.media_transformations is not None
                     else None
                 ),
             }

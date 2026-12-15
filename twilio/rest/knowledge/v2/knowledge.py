@@ -706,6 +706,7 @@ class KnowledgeList(ListResource):
         :ivar crawl_depth: The maximum depth to crawl from the source URL
         :ivar crawl_period: Frequency of re-crawling the website for updated content
         :ivar errors: Processing errors encountered during web crawling, grouped by title. Array of error groups, where each group has a title and list of error instances. Only present when crawl errors occurred.
+        :ivar url_filters:
         :ivar file_name: Name of the file to be uploaded
         :ivar file_size: Expected size of the file in bytes
         :ivar mime_type:
@@ -732,6 +733,11 @@ class KnowledgeList(ListResource):
                 if payload.get("errors") is not None
                 else None
             )
+            self.url_filters: Optional[KnowledgeList.WebUrlFilters] = (
+                KnowledgeList.WebUrlFilters(payload.get("urlFilters"))
+                if isinstance(payload.get("urlFilters"), dict)
+                else payload.get("urlFilters")
+            )
             self.file_name: Optional[str] = payload.get("fileName")
             self.file_size: Optional[int] = payload.get("fileSize")
             self.mime_type: Optional["KnowledgeInstance.SupportedFileMimeType"] = (
@@ -752,11 +758,31 @@ class KnowledgeList(ListResource):
                     if self.errors is not None
                     else None
                 ),
+                "urlFilters": (
+                    self.url_filters.to_dict() if self.url_filters is not None else None
+                ),
                 "fileName": self.file_name,
                 "fileSize": self.file_size,
                 "mimeType": self.mime_type,
                 "importUrl": self.import_url,
                 "uploadExpiration": self.upload_expiration,
+            }
+
+    class WebUrlFilters(object):
+        """
+        :ivar include_patterns: Patterns a URL must match to be crawled. Empty means all URLs.
+        :ivar exclude_patterns: Patterns that exclude a matching URL from the crawl. Exclusion wins over inclusion.
+        """
+
+        def __init__(self, payload: Dict[str, Any]):
+
+            self.include_patterns: Optional[List[str]] = payload.get("includePatterns")
+            self.exclude_patterns: Optional[List[str]] = payload.get("excludePatterns")
+
+        def to_dict(self):
+            return {
+                "includePatterns": self.include_patterns,
+                "excludePatterns": self.exclude_patterns,
             }
 
     def __init__(self, version: Version, kb_id: str):

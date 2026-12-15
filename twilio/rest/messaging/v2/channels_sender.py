@@ -32,6 +32,7 @@ class ChannelsSenderInstance(InstanceResource):
         :ivar verification_code: The verification code.
         :ivar voice_application_sid: The SID of the Twilio Voice application.
         :ivar account_type: The account type for ISV Account Type Migration. Set to 'ISV' or 'ISVSubAccount' to configure, empty string to clear, or omit to preserve the existing value.
+        :ivar user_access_token: A user access token for the sender. Write-only; it is never returned in responses.
         """
 
         def __init__(self, payload: Dict[str, Any]):
@@ -43,6 +44,7 @@ class ChannelsSenderInstance(InstanceResource):
                 "voice_application_sid"
             )
             self.account_type: Optional[str] = payload.get("account_type")
+            self.user_access_token: Optional[str] = payload.get("user_access_token")
 
         def to_dict(self):
             return {
@@ -51,6 +53,7 @@ class ChannelsSenderInstance(InstanceResource):
                 "verification_code": self.verification_code,
                 "voice_application_sid": self.voice_application_sid,
                 "account_type": self.account_type,
+                "user_access_token": self.user_access_token,
             }
 
     class MessagingV2ChannelsSenderProfile(object):
@@ -606,6 +609,7 @@ class ChannelsSenderContext(InstanceContext):
         :ivar verification_code: The verification code.
         :ivar voice_application_sid: The SID of the Twilio Voice application.
         :ivar account_type: The account type for ISV Account Type Migration. Set to 'ISV' or 'ISVSubAccount' to configure, empty string to clear, or omit to preserve the existing value.
+        :ivar user_access_token: A user access token for the sender. Write-only; it is never returned in responses.
         """
 
         def __init__(self, payload: Dict[str, Any]):
@@ -617,6 +621,7 @@ class ChannelsSenderContext(InstanceContext):
                 "voice_application_sid"
             )
             self.account_type: Optional[str] = payload.get("account_type")
+            self.user_access_token: Optional[str] = payload.get("user_access_token")
 
         def to_dict(self):
             return {
@@ -625,6 +630,7 @@ class ChannelsSenderContext(InstanceContext):
                 "verification_code": self.verification_code,
                 "voice_application_sid": self.voice_application_sid,
                 "account_type": self.account_type,
+                "user_access_token": self.user_access_token,
             }
 
     class MessagingV2ChannelsSenderProfile(object):
@@ -1268,6 +1274,7 @@ class ChannelsSenderList(ListResource):
         :ivar verification_code: The verification code.
         :ivar voice_application_sid: The SID of the Twilio Voice application.
         :ivar account_type: The account type for ISV Account Type Migration. Set to 'ISV' or 'ISVSubAccount' to configure, empty string to clear, or omit to preserve the existing value.
+        :ivar user_access_token: A user access token for the sender. Write-only; it is never returned in responses.
         """
 
         def __init__(self, payload: Dict[str, Any]):
@@ -1279,6 +1286,7 @@ class ChannelsSenderList(ListResource):
                 "voice_application_sid"
             )
             self.account_type: Optional[str] = payload.get("account_type")
+            self.user_access_token: Optional[str] = payload.get("user_access_token")
 
         def to_dict(self):
             return {
@@ -1287,6 +1295,7 @@ class ChannelsSenderList(ListResource):
                 "verification_code": self.verification_code,
                 "voice_application_sid": self.voice_application_sid,
                 "account_type": self.account_type,
+                "user_access_token": self.user_access_token,
             }
 
     class MessagingV2ChannelsSenderProfile(object):
