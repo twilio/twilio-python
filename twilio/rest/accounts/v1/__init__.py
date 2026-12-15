@@ -21,6 +21,9 @@ from twilio.rest.accounts.v1.bulk_contacts import BulkContactsList
 from twilio.rest.accounts.v1.compliance_signals_check import ComplianceSignalsCheckList
 from twilio.rest.accounts.v1.credential import CredentialList
 from twilio.rest.accounts.v1.messaging_geopermissions import MessagingGeopermissionsList
+from twilio.rest.accounts.v1.messaging_geopermissions_inheritance import (
+    MessagingGeopermissionsInheritanceList,
+)
 from twilio.rest.accounts.v1.messaging_sms_pumping_protection import (
     MessagingSmsPumpingProtectionList,
 )
@@ -43,6 +46,9 @@ class V1(Version):
         self._compliance_signals_check: Optional[ComplianceSignalsCheckList] = None
         self._credentials: Optional[CredentialList] = None
         self._messaging_geopermissions: Optional[MessagingGeopermissionsList] = None
+        self._messaging_geopermissions_inheritance: Optional[
+            MessagingGeopermissionsInheritanceList
+        ] = None
         self._messaging_sms_pumping_protection: Optional[
             MessagingSmsPumpingProtectionList
         ] = None
@@ -84,6 +90,16 @@ class V1(Version):
         if self._messaging_geopermissions is None:
             self._messaging_geopermissions = MessagingGeopermissionsList(self)
         return self._messaging_geopermissions
+
+    @property
+    def messaging_geopermissions_inheritance(
+        self,
+    ) -> MessagingGeopermissionsInheritanceList:
+        if self._messaging_geopermissions_inheritance is None:
+            self._messaging_geopermissions_inheritance = (
+                MessagingGeopermissionsInheritanceList(self)
+            )
+        return self._messaging_geopermissions_inheritance
 
     @property
     def messaging_sms_pumping_protection(self) -> MessagingSmsPumpingProtectionList:

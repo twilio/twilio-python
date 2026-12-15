@@ -361,6 +361,114 @@ class ContentInstance(InstanceResource):
                 "description": self.description,
             }
 
+    class PayBoleto(object):
+        """
+        :ivar type: ORDER_DETAILS or ORDER_STATUS. Variables are not supported.
+        :ivar digitable_line: The Boleto digitable line, copied to the clipboard when the user taps the Boleto button. Required when type is ORDER_DETAILS, and not allowed when type is ORDER_STATUS.
+        :ivar status: Order status, one of pending, processing, partially-shipped, shipped, completed or canceled. Required when type is ORDER_STATUS, and not allowed when type is ORDER_DETAILS.
+        """
+
+        def __init__(self, payload: Dict[str, Any]):
+
+            self.type: Optional[str] = payload.get("type")
+            self.digitable_line: Optional[str] = payload.get("digitable_line")
+            self.status: Optional[str] = payload.get("status")
+
+        def to_dict(self):
+            return {
+                "type": self.type,
+                "digitable_line": self.digitable_line,
+                "status": self.status,
+            }
+
+    class PayOffsiteCardPay(object):
+        """
+        :ivar last_four_digits: The last four digits of the card, shown to the user before they confirm the payment. Must be exactly 4 digits unless it contains a variable.
+        :ivar credential_id: The ID of the credential associated with the card, returned in the webhook sent to the merchant after the user confirms the payment.
+        """
+
+        def __init__(self, payload: Dict[str, Any]):
+
+            self.last_four_digits: Optional[str] = payload.get("last_four_digits")
+            self.credential_id: Optional[str] = payload.get("credential_id")
+
+        def to_dict(self):
+            return {
+                "last_four_digits": self.last_four_digits,
+                "credential_id": self.credential_id,
+            }
+
+    class PayPaymentLink(object):
+        """
+        :ivar type: ORDER_DETAILS or ORDER_STATUS. Variables are not supported.
+        :ivar uri: The payment link, opened in the user's browser when they tap the button. Required when type is ORDER_DETAILS, and not allowed when type is ORDER_STATUS.
+        :ivar status: Order status, one of pending, processing, partially-shipped, shipped, completed or canceled. Required when type is ORDER_STATUS, and not allowed when type is ORDER_DETAILS.
+        """
+
+        def __init__(self, payload: Dict[str, Any]):
+
+            self.type: Optional[str] = payload.get("type")
+            self.uri: Optional[str] = payload.get("uri")
+            self.status: Optional[str] = payload.get("status")
+
+        def to_dict(self):
+            return {
+                "type": self.type,
+                "uri": self.uri,
+                "status": self.status,
+            }
+
+    class PayPaymentOffsiteCard(object):
+        """
+        :ivar type: OFFSITE_CARD_PAY. Variables are not supported.
+        :ivar offsite_card_pay:
+        """
+
+        def __init__(self, payload: Dict[str, Any]):
+
+            self.type: Optional[str] = payload.get("type")
+            self.offsite_card_pay: Optional[ContentList.PayOffsiteCardPay] = (
+                ContentList.PayOffsiteCardPay(payload.get("offsite_card_pay"))
+                if isinstance(payload.get("offsite_card_pay"), dict)
+                else payload.get("offsite_card_pay")
+            )
+
+        def to_dict(self):
+            return {
+                "type": self.type,
+                "offsite_card_pay": (
+                    self.offsite_card_pay.to_dict()
+                    if self.offsite_card_pay is not None
+                    else None
+                ),
+            }
+
+    class PayPix(object):
+        """
+        :ivar type: ORDER_DETAILS or ORDER_STATUS. Variables are not supported.
+        :ivar code: The Pix code string. Required with key and key_type when type is ORDER_DETAILS.
+        :ivar key: The Pix key value. Required with code and key_type when type is ORDER_DETAILS.
+        :ivar key_type: CPF, CNPJ, EMAIL, PHONE or EVP. Required with code and key when type is ORDER_DETAILS.
+        :ivar status: Order status, one of pending, processing, partially-shipped, shipped, completed or canceled. Required when type is ORDER_STATUS.
+        """
+
+        def __init__(self, payload: Dict[str, Any]):
+
+            self.type: Optional[str] = payload.get("type")
+            self.code: Optional[str] = payload.get("code")
+            self.key: Optional[str] = payload.get("key")
+            self.key_type: Optional[str] = payload.get("key_type")
+            self.status: Optional[str] = payload.get("status")
+
+        def to_dict(self):
+            return {
+                "type": self.type,
+                "code": self.code,
+                "key": self.key,
+                "key_type": self.key_type,
+                "status": self.status,
+            }
+
     class QuickReplyAction(object):
         """
         :ivar type:
@@ -631,6 +739,94 @@ class ContentInstance(InstanceResource):
                 "media": self.media,
             }
 
+    class TwilioPay(object):
+        """
+        :ivar payment_id: Unique identifier for the order or payment, provided by the business. Maximum 35 characters, using letters, digits, dot, underscore and hyphen.
+        :ivar body: Body text of the message. Maximum 1,024 characters.
+        :ivar merchant_name: Name of the merchant, business or seller. Maximum 64 characters.
+        :ivar merchant_identifier: Identifier of the merchant.
+        :ivar country_code: ISO 3166-1 alpha-2 country code, for example BR.
+        :ivar currency_code: ISO 4217 currency code, for example BRL.
+        :ivar items: A stringified array of items. Each item has label (maximum 60 characters), amount (not negative, up to 2 decimal places), and optionally id and quantity (not negative). For example \"[{\\\"label\\\":\\\"Apple\\\",\\\"amount\\\":\\\"3.00\\\",\\\"id\\\":\\\"apple\\\",\\\"quantity\\\":\\\"1\\\"}]\".
+        :ivar payment_url: An http or https payment URL.
+        :ivar pix:
+        :ivar boleto:
+        :ivar payment_link:
+        :ivar payment_offsite_card:
+        :ivar order_expiration: Integer of at least 300 that sets when the order expires.
+        :ivar order_expiration_description: Text explaining when the order expires. Maximum 120 characters.
+        :ivar subtotal_amount: Total cost of the items.
+        :ivar total_label: Label for the total. Maximum 60 characters.
+        :ivar total_amount: Total cost of the items and all fees.
+        """
+
+        def __init__(self, payload: Dict[str, Any]):
+
+            self.payment_id: Optional[str] = payload.get("payment_id")
+            self.body: Optional[str] = payload.get("body")
+            self.merchant_name: Optional[str] = payload.get("merchant_name")
+            self.merchant_identifier: Optional[str] = payload.get("merchant_identifier")
+            self.country_code: Optional[str] = payload.get("country_code")
+            self.currency_code: Optional[str] = payload.get("currency_code")
+            self.items: Optional[str] = payload.get("items")
+            self.payment_url: Optional[str] = payload.get("payment_url")
+            self.pix: Optional[ContentList.PayPix] = (
+                ContentList.PayPix(payload.get("pix"))
+                if isinstance(payload.get("pix"), dict)
+                else payload.get("pix")
+            )
+            self.boleto: Optional[ContentList.PayBoleto] = (
+                ContentList.PayBoleto(payload.get("boleto"))
+                if isinstance(payload.get("boleto"), dict)
+                else payload.get("boleto")
+            )
+            self.payment_link: Optional[ContentList.PayPaymentLink] = (
+                ContentList.PayPaymentLink(payload.get("payment_link"))
+                if isinstance(payload.get("payment_link"), dict)
+                else payload.get("payment_link")
+            )
+            self.payment_offsite_card: Optional[ContentList.PayPaymentOffsiteCard] = (
+                ContentList.PayPaymentOffsiteCard(payload.get("payment_offsite_card"))
+                if isinstance(payload.get("payment_offsite_card"), dict)
+                else payload.get("payment_offsite_card")
+            )
+            self.order_expiration: Optional[str] = payload.get("order_expiration")
+            self.order_expiration_description: Optional[str] = payload.get(
+                "order_expiration_description"
+            )
+            self.subtotal_amount: Optional[str] = payload.get("subtotal_amount")
+            self.total_label: Optional[str] = payload.get("total_label")
+            self.total_amount: Optional[str] = payload.get("total_amount")
+
+        def to_dict(self):
+            return {
+                "payment_id": self.payment_id,
+                "body": self.body,
+                "merchant_name": self.merchant_name,
+                "merchant_identifier": self.merchant_identifier,
+                "country_code": self.country_code,
+                "currency_code": self.currency_code,
+                "items": self.items,
+                "payment_url": self.payment_url,
+                "pix": self.pix.to_dict() if self.pix is not None else None,
+                "boleto": self.boleto.to_dict() if self.boleto is not None else None,
+                "payment_link": (
+                    self.payment_link.to_dict()
+                    if self.payment_link is not None
+                    else None
+                ),
+                "payment_offsite_card": (
+                    self.payment_offsite_card.to_dict()
+                    if self.payment_offsite_card is not None
+                    else None
+                ),
+                "order_expiration": self.order_expiration,
+                "order_expiration_description": self.order_expiration_description,
+                "subtotal_amount": self.subtotal_amount,
+                "total_label": self.total_label,
+                "total_amount": self.total_amount,
+            }
+
     class TwilioQuickReply(object):
         """
         :ivar body:
@@ -710,6 +906,7 @@ class ContentInstance(InstanceResource):
         :ivar twilio_carousel:
         :ivar twilio_flows:
         :ivar twilio_schedule:
+        :ivar twilio_pay:
         :ivar whatsapp_card:
         :ivar whatsapp_authentication:
         :ivar whatsapp_flows:
@@ -771,6 +968,11 @@ class ContentInstance(InstanceResource):
                 ContentList.TwilioSchedule(payload.get("twilio/schedule"))
                 if isinstance(payload.get("twilio/schedule"), dict)
                 else payload.get("twilio/schedule")
+            )
+            self.twilio_pay: Optional[ContentList.TwilioPay] = (
+                ContentList.TwilioPay(payload.get("twilio/pay"))
+                if isinstance(payload.get("twilio/pay"), dict)
+                else payload.get("twilio/pay")
             )
             self.whatsapp_card: Optional[ContentList.WhatsappCard] = (
                 ContentList.WhatsappCard(payload.get("whatsapp/card"))
@@ -844,6 +1046,9 @@ class ContentInstance(InstanceResource):
                     self.twilio_schedule.to_dict()
                     if self.twilio_schedule is not None
                     else None
+                ),
+                "twilio/pay": (
+                    self.twilio_pay.to_dict() if self.twilio_pay is not None else None
                 ),
                 "whatsapp/card": (
                     self.whatsapp_card.to_dict()
@@ -1553,6 +1758,114 @@ class ContentContext(InstanceContext):
                 "description": self.description,
             }
 
+    class PayBoleto(object):
+        """
+        :ivar type: ORDER_DETAILS or ORDER_STATUS. Variables are not supported.
+        :ivar digitable_line: The Boleto digitable line, copied to the clipboard when the user taps the Boleto button. Required when type is ORDER_DETAILS, and not allowed when type is ORDER_STATUS.
+        :ivar status: Order status, one of pending, processing, partially-shipped, shipped, completed or canceled. Required when type is ORDER_STATUS, and not allowed when type is ORDER_DETAILS.
+        """
+
+        def __init__(self, payload: Dict[str, Any]):
+
+            self.type: Optional[str] = payload.get("type")
+            self.digitable_line: Optional[str] = payload.get("digitable_line")
+            self.status: Optional[str] = payload.get("status")
+
+        def to_dict(self):
+            return {
+                "type": self.type,
+                "digitable_line": self.digitable_line,
+                "status": self.status,
+            }
+
+    class PayOffsiteCardPay(object):
+        """
+        :ivar last_four_digits: The last four digits of the card, shown to the user before they confirm the payment. Must be exactly 4 digits unless it contains a variable.
+        :ivar credential_id: The ID of the credential associated with the card, returned in the webhook sent to the merchant after the user confirms the payment.
+        """
+
+        def __init__(self, payload: Dict[str, Any]):
+
+            self.last_four_digits: Optional[str] = payload.get("last_four_digits")
+            self.credential_id: Optional[str] = payload.get("credential_id")
+
+        def to_dict(self):
+            return {
+                "last_four_digits": self.last_four_digits,
+                "credential_id": self.credential_id,
+            }
+
+    class PayPaymentLink(object):
+        """
+        :ivar type: ORDER_DETAILS or ORDER_STATUS. Variables are not supported.
+        :ivar uri: The payment link, opened in the user's browser when they tap the button. Required when type is ORDER_DETAILS, and not allowed when type is ORDER_STATUS.
+        :ivar status: Order status, one of pending, processing, partially-shipped, shipped, completed or canceled. Required when type is ORDER_STATUS, and not allowed when type is ORDER_DETAILS.
+        """
+
+        def __init__(self, payload: Dict[str, Any]):
+
+            self.type: Optional[str] = payload.get("type")
+            self.uri: Optional[str] = payload.get("uri")
+            self.status: Optional[str] = payload.get("status")
+
+        def to_dict(self):
+            return {
+                "type": self.type,
+                "uri": self.uri,
+                "status": self.status,
+            }
+
+    class PayPaymentOffsiteCard(object):
+        """
+        :ivar type: OFFSITE_CARD_PAY. Variables are not supported.
+        :ivar offsite_card_pay:
+        """
+
+        def __init__(self, payload: Dict[str, Any]):
+
+            self.type: Optional[str] = payload.get("type")
+            self.offsite_card_pay: Optional[ContentList.PayOffsiteCardPay] = (
+                ContentList.PayOffsiteCardPay(payload.get("offsite_card_pay"))
+                if isinstance(payload.get("offsite_card_pay"), dict)
+                else payload.get("offsite_card_pay")
+            )
+
+        def to_dict(self):
+            return {
+                "type": self.type,
+                "offsite_card_pay": (
+                    self.offsite_card_pay.to_dict()
+                    if self.offsite_card_pay is not None
+                    else None
+                ),
+            }
+
+    class PayPix(object):
+        """
+        :ivar type: ORDER_DETAILS or ORDER_STATUS. Variables are not supported.
+        :ivar code: The Pix code string. Required with key and key_type when type is ORDER_DETAILS.
+        :ivar key: The Pix key value. Required with code and key_type when type is ORDER_DETAILS.
+        :ivar key_type: CPF, CNPJ, EMAIL, PHONE or EVP. Required with code and key when type is ORDER_DETAILS.
+        :ivar status: Order status, one of pending, processing, partially-shipped, shipped, completed or canceled. Required when type is ORDER_STATUS.
+        """
+
+        def __init__(self, payload: Dict[str, Any]):
+
+            self.type: Optional[str] = payload.get("type")
+            self.code: Optional[str] = payload.get("code")
+            self.key: Optional[str] = payload.get("key")
+            self.key_type: Optional[str] = payload.get("key_type")
+            self.status: Optional[str] = payload.get("status")
+
+        def to_dict(self):
+            return {
+                "type": self.type,
+                "code": self.code,
+                "key": self.key,
+                "key_type": self.key_type,
+                "status": self.status,
+            }
+
     class QuickReplyAction(object):
         """
         :ivar type:
@@ -1823,6 +2136,94 @@ class ContentContext(InstanceContext):
                 "media": self.media,
             }
 
+    class TwilioPay(object):
+        """
+        :ivar payment_id: Unique identifier for the order or payment, provided by the business. Maximum 35 characters, using letters, digits, dot, underscore and hyphen.
+        :ivar body: Body text of the message. Maximum 1,024 characters.
+        :ivar merchant_name: Name of the merchant, business or seller. Maximum 64 characters.
+        :ivar merchant_identifier: Identifier of the merchant.
+        :ivar country_code: ISO 3166-1 alpha-2 country code, for example BR.
+        :ivar currency_code: ISO 4217 currency code, for example BRL.
+        :ivar items: A stringified array of items. Each item has label (maximum 60 characters), amount (not negative, up to 2 decimal places), and optionally id and quantity (not negative). For example \"[{\\\"label\\\":\\\"Apple\\\",\\\"amount\\\":\\\"3.00\\\",\\\"id\\\":\\\"apple\\\",\\\"quantity\\\":\\\"1\\\"}]\".
+        :ivar payment_url: An http or https payment URL.
+        :ivar pix:
+        :ivar boleto:
+        :ivar payment_link:
+        :ivar payment_offsite_card:
+        :ivar order_expiration: Integer of at least 300 that sets when the order expires.
+        :ivar order_expiration_description: Text explaining when the order expires. Maximum 120 characters.
+        :ivar subtotal_amount: Total cost of the items.
+        :ivar total_label: Label for the total. Maximum 60 characters.
+        :ivar total_amount: Total cost of the items and all fees.
+        """
+
+        def __init__(self, payload: Dict[str, Any]):
+
+            self.payment_id: Optional[str] = payload.get("payment_id")
+            self.body: Optional[str] = payload.get("body")
+            self.merchant_name: Optional[str] = payload.get("merchant_name")
+            self.merchant_identifier: Optional[str] = payload.get("merchant_identifier")
+            self.country_code: Optional[str] = payload.get("country_code")
+            self.currency_code: Optional[str] = payload.get("currency_code")
+            self.items: Optional[str] = payload.get("items")
+            self.payment_url: Optional[str] = payload.get("payment_url")
+            self.pix: Optional[ContentList.PayPix] = (
+                ContentList.PayPix(payload.get("pix"))
+                if isinstance(payload.get("pix"), dict)
+                else payload.get("pix")
+            )
+            self.boleto: Optional[ContentList.PayBoleto] = (
+                ContentList.PayBoleto(payload.get("boleto"))
+                if isinstance(payload.get("boleto"), dict)
+                else payload.get("boleto")
+            )
+            self.payment_link: Optional[ContentList.PayPaymentLink] = (
+                ContentList.PayPaymentLink(payload.get("payment_link"))
+                if isinstance(payload.get("payment_link"), dict)
+                else payload.get("payment_link")
+            )
+            self.payment_offsite_card: Optional[ContentList.PayPaymentOffsiteCard] = (
+                ContentList.PayPaymentOffsiteCard(payload.get("payment_offsite_card"))
+                if isinstance(payload.get("payment_offsite_card"), dict)
+                else payload.get("payment_offsite_card")
+            )
+            self.order_expiration: Optional[str] = payload.get("order_expiration")
+            self.order_expiration_description: Optional[str] = payload.get(
+                "order_expiration_description"
+            )
+            self.subtotal_amount: Optional[str] = payload.get("subtotal_amount")
+            self.total_label: Optional[str] = payload.get("total_label")
+            self.total_amount: Optional[str] = payload.get("total_amount")
+
+        def to_dict(self):
+            return {
+                "payment_id": self.payment_id,
+                "body": self.body,
+                "merchant_name": self.merchant_name,
+                "merchant_identifier": self.merchant_identifier,
+                "country_code": self.country_code,
+                "currency_code": self.currency_code,
+                "items": self.items,
+                "payment_url": self.payment_url,
+                "pix": self.pix.to_dict() if self.pix is not None else None,
+                "boleto": self.boleto.to_dict() if self.boleto is not None else None,
+                "payment_link": (
+                    self.payment_link.to_dict()
+                    if self.payment_link is not None
+                    else None
+                ),
+                "payment_offsite_card": (
+                    self.payment_offsite_card.to_dict()
+                    if self.payment_offsite_card is not None
+                    else None
+                ),
+                "order_expiration": self.order_expiration,
+                "order_expiration_description": self.order_expiration_description,
+                "subtotal_amount": self.subtotal_amount,
+                "total_label": self.total_label,
+                "total_amount": self.total_amount,
+            }
+
     class TwilioQuickReply(object):
         """
         :ivar body:
@@ -1902,6 +2303,7 @@ class ContentContext(InstanceContext):
         :ivar twilio_carousel:
         :ivar twilio_flows:
         :ivar twilio_schedule:
+        :ivar twilio_pay:
         :ivar whatsapp_card:
         :ivar whatsapp_authentication:
         :ivar whatsapp_flows:
@@ -1963,6 +2365,11 @@ class ContentContext(InstanceContext):
                 ContentList.TwilioSchedule(payload.get("twilio/schedule"))
                 if isinstance(payload.get("twilio/schedule"), dict)
                 else payload.get("twilio/schedule")
+            )
+            self.twilio_pay: Optional[ContentList.TwilioPay] = (
+                ContentList.TwilioPay(payload.get("twilio/pay"))
+                if isinstance(payload.get("twilio/pay"), dict)
+                else payload.get("twilio/pay")
             )
             self.whatsapp_card: Optional[ContentList.WhatsappCard] = (
                 ContentList.WhatsappCard(payload.get("whatsapp/card"))
@@ -2036,6 +2443,9 @@ class ContentContext(InstanceContext):
                     self.twilio_schedule.to_dict()
                     if self.twilio_schedule is not None
                     else None
+                ),
+                "twilio/pay": (
+                    self.twilio_pay.to_dict() if self.twilio_pay is not None else None
                 ),
                 "whatsapp/card": (
                     self.whatsapp_card.to_dict()
@@ -2831,6 +3241,114 @@ class ContentList(ListResource):
                 "description": self.description,
             }
 
+    class PayBoleto(object):
+        """
+        :ivar type: ORDER_DETAILS or ORDER_STATUS. Variables are not supported.
+        :ivar digitable_line: The Boleto digitable line, copied to the clipboard when the user taps the Boleto button. Required when type is ORDER_DETAILS, and not allowed when type is ORDER_STATUS.
+        :ivar status: Order status, one of pending, processing, partially-shipped, shipped, completed or canceled. Required when type is ORDER_STATUS, and not allowed when type is ORDER_DETAILS.
+        """
+
+        def __init__(self, payload: Dict[str, Any]):
+
+            self.type: Optional[str] = payload.get("type")
+            self.digitable_line: Optional[str] = payload.get("digitable_line")
+            self.status: Optional[str] = payload.get("status")
+
+        def to_dict(self):
+            return {
+                "type": self.type,
+                "digitable_line": self.digitable_line,
+                "status": self.status,
+            }
+
+    class PayOffsiteCardPay(object):
+        """
+        :ivar last_four_digits: The last four digits of the card, shown to the user before they confirm the payment. Must be exactly 4 digits unless it contains a variable.
+        :ivar credential_id: The ID of the credential associated with the card, returned in the webhook sent to the merchant after the user confirms the payment.
+        """
+
+        def __init__(self, payload: Dict[str, Any]):
+
+            self.last_four_digits: Optional[str] = payload.get("last_four_digits")
+            self.credential_id: Optional[str] = payload.get("credential_id")
+
+        def to_dict(self):
+            return {
+                "last_four_digits": self.last_four_digits,
+                "credential_id": self.credential_id,
+            }
+
+    class PayPaymentLink(object):
+        """
+        :ivar type: ORDER_DETAILS or ORDER_STATUS. Variables are not supported.
+        :ivar uri: The payment link, opened in the user's browser when they tap the button. Required when type is ORDER_DETAILS, and not allowed when type is ORDER_STATUS.
+        :ivar status: Order status, one of pending, processing, partially-shipped, shipped, completed or canceled. Required when type is ORDER_STATUS, and not allowed when type is ORDER_DETAILS.
+        """
+
+        def __init__(self, payload: Dict[str, Any]):
+
+            self.type: Optional[str] = payload.get("type")
+            self.uri: Optional[str] = payload.get("uri")
+            self.status: Optional[str] = payload.get("status")
+
+        def to_dict(self):
+            return {
+                "type": self.type,
+                "uri": self.uri,
+                "status": self.status,
+            }
+
+    class PayPaymentOffsiteCard(object):
+        """
+        :ivar type: OFFSITE_CARD_PAY. Variables are not supported.
+        :ivar offsite_card_pay:
+        """
+
+        def __init__(self, payload: Dict[str, Any]):
+
+            self.type: Optional[str] = payload.get("type")
+            self.offsite_card_pay: Optional[ContentList.PayOffsiteCardPay] = (
+                ContentList.PayOffsiteCardPay(payload.get("offsite_card_pay"))
+                if isinstance(payload.get("offsite_card_pay"), dict)
+                else payload.get("offsite_card_pay")
+            )
+
+        def to_dict(self):
+            return {
+                "type": self.type,
+                "offsite_card_pay": (
+                    self.offsite_card_pay.to_dict()
+                    if self.offsite_card_pay is not None
+                    else None
+                ),
+            }
+
+    class PayPix(object):
+        """
+        :ivar type: ORDER_DETAILS or ORDER_STATUS. Variables are not supported.
+        :ivar code: The Pix code string. Required with key and key_type when type is ORDER_DETAILS.
+        :ivar key: The Pix key value. Required with code and key_type when type is ORDER_DETAILS.
+        :ivar key_type: CPF, CNPJ, EMAIL, PHONE or EVP. Required with code and key when type is ORDER_DETAILS.
+        :ivar status: Order status, one of pending, processing, partially-shipped, shipped, completed or canceled. Required when type is ORDER_STATUS.
+        """
+
+        def __init__(self, payload: Dict[str, Any]):
+
+            self.type: Optional[str] = payload.get("type")
+            self.code: Optional[str] = payload.get("code")
+            self.key: Optional[str] = payload.get("key")
+            self.key_type: Optional[str] = payload.get("key_type")
+            self.status: Optional[str] = payload.get("status")
+
+        def to_dict(self):
+            return {
+                "type": self.type,
+                "code": self.code,
+                "key": self.key,
+                "key_type": self.key_type,
+                "status": self.status,
+            }
+
     class QuickReplyAction(object):
         """
         :ivar type:
@@ -3101,6 +3619,94 @@ class ContentList(ListResource):
                 "media": self.media,
             }
 
+    class TwilioPay(object):
+        """
+        :ivar payment_id: Unique identifier for the order or payment, provided by the business. Maximum 35 characters, using letters, digits, dot, underscore and hyphen.
+        :ivar body: Body text of the message. Maximum 1,024 characters.
+        :ivar merchant_name: Name of the merchant, business or seller. Maximum 64 characters.
+        :ivar merchant_identifier: Identifier of the merchant.
+        :ivar country_code: ISO 3166-1 alpha-2 country code, for example BR.
+        :ivar currency_code: ISO 4217 currency code, for example BRL.
+        :ivar items: A stringified array of items. Each item has label (maximum 60 characters), amount (not negative, up to 2 decimal places), and optionally id and quantity (not negative). For example \"[{\\\"label\\\":\\\"Apple\\\",\\\"amount\\\":\\\"3.00\\\",\\\"id\\\":\\\"apple\\\",\\\"quantity\\\":\\\"1\\\"}]\".
+        :ivar payment_url: An http or https payment URL.
+        :ivar pix:
+        :ivar boleto:
+        :ivar payment_link:
+        :ivar payment_offsite_card:
+        :ivar order_expiration: Integer of at least 300 that sets when the order expires.
+        :ivar order_expiration_description: Text explaining when the order expires. Maximum 120 characters.
+        :ivar subtotal_amount: Total cost of the items.
+        :ivar total_label: Label for the total. Maximum 60 characters.
+        :ivar total_amount: Total cost of the items and all fees.
+        """
+
+        def __init__(self, payload: Dict[str, Any]):
+
+            self.payment_id: Optional[str] = payload.get("payment_id")
+            self.body: Optional[str] = payload.get("body")
+            self.merchant_name: Optional[str] = payload.get("merchant_name")
+            self.merchant_identifier: Optional[str] = payload.get("merchant_identifier")
+            self.country_code: Optional[str] = payload.get("country_code")
+            self.currency_code: Optional[str] = payload.get("currency_code")
+            self.items: Optional[str] = payload.get("items")
+            self.payment_url: Optional[str] = payload.get("payment_url")
+            self.pix: Optional[ContentList.PayPix] = (
+                ContentList.PayPix(payload.get("pix"))
+                if isinstance(payload.get("pix"), dict)
+                else payload.get("pix")
+            )
+            self.boleto: Optional[ContentList.PayBoleto] = (
+                ContentList.PayBoleto(payload.get("boleto"))
+                if isinstance(payload.get("boleto"), dict)
+                else payload.get("boleto")
+            )
+            self.payment_link: Optional[ContentList.PayPaymentLink] = (
+                ContentList.PayPaymentLink(payload.get("payment_link"))
+                if isinstance(payload.get("payment_link"), dict)
+                else payload.get("payment_link")
+            )
+            self.payment_offsite_card: Optional[ContentList.PayPaymentOffsiteCard] = (
+                ContentList.PayPaymentOffsiteCard(payload.get("payment_offsite_card"))
+                if isinstance(payload.get("payment_offsite_card"), dict)
+                else payload.get("payment_offsite_card")
+            )
+            self.order_expiration: Optional[str] = payload.get("order_expiration")
+            self.order_expiration_description: Optional[str] = payload.get(
+                "order_expiration_description"
+            )
+            self.subtotal_amount: Optional[str] = payload.get("subtotal_amount")
+            self.total_label: Optional[str] = payload.get("total_label")
+            self.total_amount: Optional[str] = payload.get("total_amount")
+
+        def to_dict(self):
+            return {
+                "payment_id": self.payment_id,
+                "body": self.body,
+                "merchant_name": self.merchant_name,
+                "merchant_identifier": self.merchant_identifier,
+                "country_code": self.country_code,
+                "currency_code": self.currency_code,
+                "items": self.items,
+                "payment_url": self.payment_url,
+                "pix": self.pix.to_dict() if self.pix is not None else None,
+                "boleto": self.boleto.to_dict() if self.boleto is not None else None,
+                "payment_link": (
+                    self.payment_link.to_dict()
+                    if self.payment_link is not None
+                    else None
+                ),
+                "payment_offsite_card": (
+                    self.payment_offsite_card.to_dict()
+                    if self.payment_offsite_card is not None
+                    else None
+                ),
+                "order_expiration": self.order_expiration,
+                "order_expiration_description": self.order_expiration_description,
+                "subtotal_amount": self.subtotal_amount,
+                "total_label": self.total_label,
+                "total_amount": self.total_amount,
+            }
+
     class TwilioQuickReply(object):
         """
         :ivar body:
@@ -3180,6 +3786,7 @@ class ContentList(ListResource):
         :ivar twilio_carousel:
         :ivar twilio_flows:
         :ivar twilio_schedule:
+        :ivar twilio_pay:
         :ivar whatsapp_card:
         :ivar whatsapp_authentication:
         :ivar whatsapp_flows:
@@ -3241,6 +3848,11 @@ class ContentList(ListResource):
                 ContentList.TwilioSchedule(payload.get("twilio/schedule"))
                 if isinstance(payload.get("twilio/schedule"), dict)
                 else payload.get("twilio/schedule")
+            )
+            self.twilio_pay: Optional[ContentList.TwilioPay] = (
+                ContentList.TwilioPay(payload.get("twilio/pay"))
+                if isinstance(payload.get("twilio/pay"), dict)
+                else payload.get("twilio/pay")
             )
             self.whatsapp_card: Optional[ContentList.WhatsappCard] = (
                 ContentList.WhatsappCard(payload.get("whatsapp/card"))
@@ -3314,6 +3926,9 @@ class ContentList(ListResource):
                     self.twilio_schedule.to_dict()
                     if self.twilio_schedule is not None
                     else None
+                ),
+                "twilio/pay": (
+                    self.twilio_pay.to_dict() if self.twilio_pay is not None else None
                 ),
                 "whatsapp/card": (
                     self.whatsapp_card.to_dict()

@@ -3,6 +3,249 @@ twilio-python Changelog
 
 Here you can see the full list of changes between each twilio-python release.
 
+[2026-12-15] Version 9.14.1
+---------------------------
+**Library - Test**
+- [PR #997](https://github.com/twilio/twilio-python/pull/997): require django>=5.2.20 so 3.10/3.11 avoid blocked 5.2.16. Thanks to [@shrutiburman](https://github.com/shrutiburman)!
+
+**Accounts**
+- Add private BlockList Networks API to block carrier networks by MCC-MNC and list the MCC-MNC catalog
+- Add private BlockList Numbers API to block phone numbers and 1k prefixes for Messaging and Verify
+- Add Messaging GeoPermissions Inheritance API to fetch, enable or disable sub-account inheritance of SMS Geo Permissions
+
+**Api**
+- # API Changes
+- ## 2026-12-10
+- The operations are gated by `api.audiences.enabled` alone: removed `api.unified.version.preview` from every operation's `betaFeature` and from every transaction's `betaFeaturesEnabled`.
+- `DeleteSnapshot` declares the `Idempotency-Key` header. The API already honoured it; a retried delete with the same key replays the original `202`.
+- `CreateSnapshot`: the description says it creates an immutable snapshot.
+- `ListAudienceSchemas`: removed the `includeSample` query parameter, which always returned `400`, and `sampleValues` from schema elements.
+- `SchemaMetadata`: `version`, `identifierType` and `constraints` are nullable, as is `SchemaElement.description`, matching the responses. `version` is set on trait group elements only.
+- **Content updates**:
+- `ListAudienceSchemas` example: the Contact and Identity elements no longer show a `version`, and the transaction test expects `version: null` on them, as the API returns.
+- ## 2026-12-08
+- **Added 2 new path(s)**, enabled in `dev-us1` and `stage-us1`:
+- `/v1/AudienceSchemas` (ListAudienceSchemas)
+- `/v1/AudienceSchemas/Validations` (CreateAudienceSchemaValidations)
+- ## 2026-12-07
+- Enabled the API in `stage-us1` and `prod-us1`
+- ## 2026-12-04
+- `AudienceOperation.error` is the shared `Error` schema, the same shape as a synchronous error response. Removed `AudienceOperationError`.
+- The Audiences operations use the shared error responses (`BadRequest`, `Unauthorized`, `Forbidden`, `NotFound`, `PreconditionFailed`, `UnprocessableContent`, `TooManyRequests`). Removed the `Audience*` copies, which had the same bodies.
+- **Content updates**:
+- `BadRequest` shows only the general examples; operations that can return a specific `400` list it in their own response.
+- ## 2026-12-03
+- Replaced the unified Cohorts API (`spec/api/v1/cohorts`, removed) with this Audiences API. Its earlier log is below.
+- Removed `storeType` from `CreateAudienceRequest` and from snapshot store sources; a store is identified by `storeId` alone. Removed `StoreType`.
+- A snapshot's store source is `StoreSource` (`storeId` + `criteria`), replacing `AudienceStoreSource`, and the `202` response is `Accepted`, replacing `AudienceAccepted` (no wire change).
+- ## 2026-11-18
+- **Added 6 new path(s)**:
+- `/v1/Audiences` (ListAudiences, CreateAudience)
+- `/v1/Audiences/{audienceId}` (FetchAudience, PatchAudience, DeleteAudience)
+- `/v1/AudienceSnapshots` (ListSnapshots, CreateSnapshot)
+- `/v1/AudienceSnapshots/{snapshotId}` (FetchSnapshot, DeleteSnapshot)
+- `/v1/AudienceSnapshots/{snapshotId}/Profiles` (ListSnapshotProfiles)
+- `/v1/AudienceOperations/{operationId}` (FetchAudienceOperation)
+- # Earlier history: the unified Cohorts API
+- Until 2026-12-03 the unified API served the Cohort resources, from `spec/api/v1/cohorts`
+- (2026-11-03 to 2026-12-03) and before that from this folder. Its log follows.
+- ## 2026-11-17
+- Added the computed trait operations: `/v1/ComputedTraitDefinitions`, `/v1/ComputedTraits` and `/v1/ComputedTraitOperations`.
+- ## 2026-11-05
+- `iamOperation` names carry the `/v1` prefix, for example `GET-/v1/Cohorts`.
+- Docs visibility is `public` again.
+- Added the `CohortUpdateAccepted` response, and the error examples say `storeType` and `storeId` must be provided together.
+- ## 2026-11-04
+- Docs visibility set to `hidden`.
+- ## 2026-11-03
+- Moved the spec from `spec/api/v1/audiences` to `spec/api/v1/cohorts`.
+- ## 2026-10-23
+- Renamed the label schemas to tags: `ResourceLabels` to `ResourceTags`, `ResourceLabelsPatch` to `ResourceTagsPatch` and `Labels` to `Tags`.
+- Restored the CORS `options` operations, which the previous deploy dropped.
+- ## 2026-10-20
+- Added a CORS `options` operation to every path.
+- ## 2026-10-14
+- The API is documented publicly at `beta` maturity (was `private` and `preview`).
+- Removed `readOnly` from the cohort snapshot ID schema and from one snapshot `profileCount` property.
+- ## 2026-10-02
+- Simplified the `instance` and `pointer` descriptions of the error schema.
+- ## 2026-09-29
+- Normalized operationIds: `UpdateCohort` is `PatchCohort` and `FetchOperation` is `FetchCohortOperation`.
+- `partitionCount` and `partitionCountOverride` reference the shared `PartitionCount` schema.
+- ## 2026-09-22
+- Simplified the `criteria` field description.
+- ## 2026-09-18
+- Moved `readOnly` on the snapshot count fields (`profileCount`, `partitionCount`) from the shared schema to the response usage sites, so the counts stay read-only in responses (no change for API consumers).
+- ## 2026-09-17
+- Renamed 3 `Get*` operations to `Fetch*` to match the operationId standard: `FetchCohort`, `FetchSnapshot`, `FetchOperation`.
+- Removed the unused `ExpressionId` schema and made the operation error example cohort-native, so no `aud_` identifiers remain in the spec.
+- Kept `libraryVisibility: hidden` across the whole surface (info, path items, and operations).
+- ## 2026-09-08
+- Removed the deprecated header-based-versioning unified specs, consolidating audiences onto the path-based `api.twilio.com/v1` surface.
+- ## 2026-08-31
+- Published the unified audiences spec at `api.twilio.com/v1`.
+- ## 2026-08-26
+- Fixed the Cohort operation response mapping in the unified audiences API.
+- ## 2026-08-19
+- Migrated the unified audiences spec to the Cohort surface (Audiences renamed to Cohorts).
+- Switched `downstreamServiceName` to `audiences-domain`.
+- ## 2026-08-05
+- Added the `api.unified.version.preview` beta feature.
+- Made the unified APIs available in prod us1.
+- ## 2026-07-30
+- Fixed example values.
+- ## 2026-07-29
+- Added the initial version of the audiences API to the unified APIs.
+- ## 2026-12-02
+- The `Location` header of a created Redaction Configuration is now an absolute `https` URL.
+
+**Audiences**
+- ## 2026-12-07
+- **The Audiences admin operations are available in prod** (`prod-us1`): `AdminListAudiences`, `AdminFetchAudience`, `AdminListAudienceSnapshots`, `AdminFetchAudienceSnapshot`, `AdminFetchAudienceOperation`, `AdminListAudienceOperations`, `AdminListAudienceSnapshotOperations` and `AdminListAccountAudienceOperations`.
+- ## 2026-12-04
+- **The Audiences admin operations are available in stage** (`stage-us1`): `AdminListAudiences`, `AdminFetchAudience`, `AdminListAudienceSnapshots`, `AdminFetchAudienceSnapshot`, `AdminFetchAudienceOperation`, `AdminListAudienceOperations`, `AdminListAudienceSnapshotOperations` and `AdminListAccountAudienceOperations`.
+- **`AudienceOperation.error` is now the shared `Error` schema**, the same shape as a synchronous error response, with a required `code` (read off the error's `type`). Removed `AudienceOperationError`.
+- **Renamed schemas** (no wire change): the Audiences store source is `StoreSource` (`storeId` and `criteria`), and the Cohorts one, which keeps `storeType`, is `CohortStoreSource`. Removed `AudienceStoreSource`.
+- **The Audiences admin operations use the shared error responses** (`BadRequest`, `Unauthorized`, `Forbidden`, `NotFound`, `TooManyRequests`). Removed the `Audience*` copies, which had the same bodies.
+- **Content updates**:
+- `BadRequest` shows only the general examples; `storeTypeMissingStoreId` is listed only on `AdminListCohorts`, the one operation that can return it
+- `AudienceOperationDetail` has an `audienceSnapshotFailed` example that includes `code`
+- ## 2026-12-03
+- **Removed properties from `Audience`**: `storeType`. It is no longer returned or required.
+- **Removed the `storeType` query parameter** from `AdminListAudiences` (`/preview/Audiences`). The `storeId` filter no longer has to be paired with `storeType`, and the "storeType without storeId" 400 example is removed.
+- **Changed the `AdminFetchAudienceSnapshot` response** (`/preview/AudienceSnapshots/{audienceSnapshotId}`): the snapshot is returned directly instead of wrapped in `{ "audienceSnapshot": ... }`. The `AudienceSnapshotDetailResult` schema is removed and the response references `AudienceSnapshot`.
+- **`AudienceSnapshot.source`** now uses the new `AudienceStoreSource` schema (`storeId` and `criteria`, replacing `StoreSource`), which no longer carries `storeType`. The other shape, `AudienceSource` (`audienceId`), is unchanged.
+- **Content updates**:
+- Updated description for `AdminListAudiences`
+- Updated schema description for `ProfileCount`
+- Updated schema description for `PartitionCount`
+- Updated the `StoreId` and `Tags` parameter descriptions
+- Path parameters of the Audience, AudienceSnapshot and AudienceOperation operations (and the Cohort ones) now reference the shared ID schemas and show the TTID format (`aud_audience_...`, `aud_snapshot_...`, `aud_operation_...`)
+- Audiences examples use `aud_audience_...` IDs, `/preview/Audiences` and `audiences` instead of the Cohorts values (`Error.instance`, `PaginationMeta.key`, `NotFound` and `BadRequest` examples)
+- ## 2026-12-10
+- **Content updates**:
+- Removed parameter(s) from `ListAudienceSchemas`: includeSample
+- Updated description for `CreateAudienceSnapshot`
+- ## 2026-12-04
+- **Added 2 new path(s)**:
+- `/preview/AudienceSchemas` (ListAudienceSchemas)
+- `/preview/AudienceSchemas/Validations` (CreateAudienceSchemaValidations)
+- **Removed 3 path(s)**:
+- `/preview/Audiences/Schemas` (ListSchemaElements)
+- `/preview/Audiences/SchemaValidations` (CreateSchemaValidations)
+- `/preview/Audiences/Schemas/{id}` (FetchSchema)
+- ## 2026-12-03
+- `AudienceOperation.error` is now the shared `Error` schema, the same shape as a synchronous error response, with a required `code` (read off the error's `type`, for example 24009). Removed `AudienceOperationError`
+- Renamed schemas so the Audiences surface has the generic names (no wire change):
+- the Audiences store source is `StoreSource` (`storeId` + `criteria`), and the Cohorts one, which keeps `storeType`, is `CohortStoreSource`; removed `AudienceStoreSource`
+- the Audiences 202 response is `Accepted` and the Cohorts one is `CohortAccepted`; removed `AudienceAccepted`
+- The Audiences operations use the shared error responses (`BadRequest`, `Unauthorized`, `Forbidden`, `NotFound`, `PreconditionFailed`, `UnprocessableContent`, `TooManyRequests`). Removed the `Audience*` copies, which had the same bodies
+- **Content updates**:
+- `BadRequest` shows only the general examples. Operations that can return a specific 400 list it in their own 400: the criteria examples on CreateAudience, UpdateAudience, CreateCohort and UpdateCohort, plus `tooManyVariables` on the create-snapshot operations, and `storeTypeMissingStoreId` on ListCohorts
+- `AudienceOperationDetail` has an `audienceSnapshotFailed` example that includes `code`
+- Added `prod-us1` to `supportedRealms` of the 11 Audiences operations (`/preview/Audiences`, `/preview/AudienceSnapshots`, `/preview/AudienceOperations`), enabling them in production
+- Removed `storeType` from `CreateAudienceRequest`; an audience's store is identified by `storeId` alone. A request that still sends `storeType` is accepted, and the value is ignored
+- `CreateAudienceSnapshot`: a store `source` is now `AudienceStoreSource` (`storeId` + `criteria`) instead of `StoreSource`, so it no longer has `storeType`
+- **Content updates**:
+- `CreateAudience` and `UpdateAudience` descriptions no longer list `storeType` as a required or immutable field, and the `CreateAudience` and `CreateAudienceSnapshot` examples no longer send it
+- Updated the `CreateAudienceSnapshotRequest` and `AudienceStoreSource` descriptions to match
+- `ListSchemaElements`: the `tags` parameter's schema has an example (`category:ROOT`)
+- `ListComputedTraitDefinitions` example: the `twilio.frequency_cap` definition lists its `maxSends` parameter
+- `ListComputedTraits` example: a second computed trait and a `nextToken`, showing a page with more to fetch
+
+**Cdp**
+- # API Changes
+- ## 2026-11-26
+- Add the CDP Admin API on the `cdp.admin-api` subdomain with `GET /v1/Whoami`, served by `cdp-oneadmin-gateway` in `dev-us1` and `stage-us1`.
+
+**Content**
+- Add the `twilio/pay` content type to the Content v1 `types`, with Pix, Boleto, payment link and One Tap (`payment_offsite_card`) payment methods
+
+**Data-ingress**
+- ## 2026-12-03
+- **Added 4 new path(s)**:
+- `/v1/ControlPlane/KnowledgeSources` (ListKnowledgeSources, CreateKnowledgeSource)
+- `/v1/ControlPlane/KnowledgeSources/{sourceId}` (FetchKnowledgeSource, PatchKnowledgeSource, DeleteKnowledgeSource)
+- `/v1/ControlPlane/KnowledgeSources/{sourceId}/Datasets` (ListKnowledgeDatasets, CreateKnowledgeDataset)
+- `/v1/ControlPlane/KnowledgeSources/{sourceId}/Datasets/{datasetId}` (FetchKnowledgeDataset, PatchKnowledgeDataset, DeleteKnowledgeDataset)
+- **Content updates**:
+- `Dataset.sourceCategory` now includes `KNOWLEDGE`
+
+**Iam**
+- Changed the account access of the PUT /v1/Organization/AgentsRegistration/Permissions request: accountSids takes up to 100 accounts (was 20), and a subaccount can be chosen on its own. Each account is chosen by itself, so choosing a main account no longer covers its subaccounts (an agent is refused on a subaccount that is not chosen) and a subaccount sid is no longer a 400; account_type in account_access can now be SUBACCOUNT. A consent already made on a subaccount of a chosen main account stays valid until it is revoked. Deploy after id-oauth-authorizer-service, which accepts 100 accounts, so the spec does not promise more than the service accepts
+- Added the nullable route_category (for example ACCOUNT_MCP, ORGANIZATION_MCP or ACCOUNT_CLI: the route category of the section's or part's context in the agent's category) to each of the sections of the GET /v1/Account/AuthorizedApps response, to each of the sections of an MCP or CLI connection in GET /v1/Account/AuthorizedApps/{consentSid}, GET /v1/Account/AuthorizedApps/list, GET /v1/Organization/AuthorizedApps/{consentSid} and GET /v1/Organization/AuthorizedApps, and to each part of the GET and PUT /v1/Organization/AgentsRegistration/Permissions response, so a client such as Console can read the permissions of a context with the resource grant category the service holds for it, for CLI as for MCP. The field is ignored in a request. It is null when the service that answered does not return it yet, so the spec can be deployed before the services. The Organization AuthorizedApps endpoints return it once id-oauth-provider runs with the authorizer client that carries it
+- Added the nullable type (MCP or CLI) to the agent of the GET /v1/Account/AuthorizedApps response, so a consent page can tell a CLI flow from an MCP one when it loads, from the same call, and word its labels accordingly; a value it does not know is for a generic label, and the permissions to show come from route_category on each section. It is null when the service that answered does not return it yet. The type of a connection in the list and detail responses is unchanged
+- Added the POST /v1/Ciam/PasswordEvents and POST /v1/Ciam/MfaEvents routes, the Destinations webhook sinks for CIAM's events, routed to id-user-service and id-mfa-service (dev-us1, stage-us1, prod-us1). Both pass the raw body (transparentBody) and the X-Twilio-Signature header and bodySHA256 query parameter downstream, so the services can check the signature
+
+**Knowledge**
+- ## 2026-12-13
+- **Added 1 new path(s)**:
+- `/v2/ControlPlane/KnowledgeMigrations/{accountSid}/KnowledgeBases/{kbId}/Knowledge/{knowledgeId}/Refresh` (AdminRefreshKnowledgeMigrationSource)
+- ## 2026-12-11
+- **Added 4 new path(s)**:
+- `/v2/ControlPlane/KnowledgeMigrations/{accountSid}/NotCompletedSources` (AdminListKnowledgeMigrationNotCompletedSources)
+- `/v2/ControlPlane/KnowledgeMigrations/{accountSid}/OrphanedKnowledgeBases` (AdminListKnowledgeMigrationOrphanedKnowledgeBases)
+- `/v2/ControlPlane/KnowledgeMigrations/{accountSid}/AcceptedOrphanedKnowledgeBases` (AdminListKnowledgeMigrationAcceptedOrphanedKnowledgeBases, AdminCreateKnowledgeMigrationAcceptedOrphanedKnowledgeBase)
+- `/v2/ControlPlane/KnowledgeMigrations/{accountSid}/AcceptedSources` (AdminListKnowledgeMigrationAcceptedSources, AdminCreateKnowledgeMigrationAcceptedSource)
+- **Content updates**:
+- `AdminListKnowledgeMigrationNotCompletedSources`, `AdminListKnowledgeMigrationOrphanedKnowledgeBases`, `AdminListKnowledgeMigrationAcceptedOrphanedKnowledgeBases`, `AdminCreateKnowledgeMigrationAcceptedOrphanedKnowledgeBase`, `AdminListKnowledgeMigrationAcceptedSources`, `AdminCreateKnowledgeMigrationAcceptedSource`: enabled in prod-us1
+- `AdminListKnowledgeMigrationHistory`: `MigrationHistoryEntry` adds the `detail` string and four `event` values (`source_accepted`, `source_acceptance_removed`, `orphaned_knowledge_base_accepted`, `orphaned_knowledge_base_acceptance_removed`)
+- `AdminListKnowledgeMigrationRuns`: `MigrationRun` adds `acceptedNotCompleted`, the not-completed replica records an operator accepted and `notCompleted` leaves out; the `notCompleted` description names the abandoned-upload File exclusion
+- `AdminFetchKnowledgeMigrationReadiness`, `AdminCreateKnowledgeMigrationTransition` (dry run): `MigrationReadiness` adds the optional `acceptedSources` and `acceptedOrphanedKnowledgeBases` arrays
+- `ReadinessFailure`: `condition` allows 7 (a knowledge base that left the control plane but still has records on the replica)
+- ## 2026-12-09
+- **Content updates**:
+- `AdminFetchKnowledgeMigrationChunkCounts`: enabled in prod-us1
+- `StorageCutoverError`: `reason` can be `M2_NOT_FINISHED` (a Pre-copy or Cutover that changes data, started while an account that owns knowledge bases is not `cnd_only` or has a transition running)
+- `StorageCutoverProgress`: `waiting` can be `settle` (the wait for a flag change to reach every service)
+- ## 2026-12-08
+- **Added 1 new path(s)**:
+- `/v2/ControlPlane/KnowledgeMigrations/{accountSid}/ChunkCounts` (AdminFetchKnowledgeMigrationChunkCounts)
+- ## 2026-11-30
+- **Content updates**:
+- `AdminListKnowledgeChunks`: RestProxy adds the `X-Knowledge-One-Admin` header, so the downstream service checks the user's chunk access with XCS (Content Reader or a JIT grant). The gateway now requires Support Reader (`knowledge/read`) instead of `knowledge.chunks/list`
+- ## 2026-11-26
+- **Added 3 new path(s)**:
+- `/v2/ControlPlane/KnowledgeStorageCutover` (AdminFetchKnowledgeStorageCutover)
+- `/v2/ControlPlane/KnowledgeStorageCutover/Runs` (AdminListKnowledgeStorageCutoverRuns, AdminCreateKnowledgeStorageCutoverRun)
+- `/v2/ControlPlane/KnowledgeStorageCutover/Runs/{runId}` (AdminFetchKnowledgeStorageCutoverRun)
+- **Content updates**:
+- `StorageCutoverRunCreate`, `StorageCutoverPlan`, `StorageCutoverRun`: the run can be `cutover` or `rollback` as well as `precopy`
+- `StorageCutover`: `manual`, and `runsAllowed` can list `cutover` and `rollback`
+- `StorageCutoverProgress`: `waiting` (`flip` or `unfreeze`) for a manual run
+
+**Lookups**
+- Rename the `operationId` of the Lookup Bulk Jobs endpoints (`GET/POST /v2/Jobs`, `GET /v2/Jobs/{JobSid}`, `PATCH /v2/Jobs/{JobSid}/stop`) to `ListLookupBulkJobs`, `CreateLookupBulkJob`, `FetchLookupBulkJob` and `PatchLookupBulkJob`, so they are included in the public spec and helper libraries
+
+**Memory**
+- ## 2026-12-04
+- No path changes (schema only)
+- Marked `intelligenceServiceId` on the `Store` schema returned by `AdminFetchStore` as deprecated. It stays required and nullable, and is always `null`.
+- ## 2026-12-08
+- **Added 1 new path(s)** for Memory config operations:
+- `/v1/ControlPlane/MemoryConfigOperations/{operationId}` (FetchMemoryConfigOperation)
+- Returns the status of an asynchronous trait or observation extraction strategy write, and 404 for any other operation.
+- The endpoint is in preview, hidden from the helper libraries and gated behind the `api.memory.2026Q3` beta feature.
+- The endpoint is served in stage and prod as well as dev.
+- ## 2026-12-04
+- No path changes (schema only)
+- Marked `intelligenceServiceId` on the `Store` schema returned by `FetchStore` as deprecated. It stays required and nullable, and is always `null`.
+- ## 2026-12-03
+- **Added 2 new path(s)** for Entity Types:
+- `/v1/ControlPlane/Stores/{storeId}/EntityTypes` (ListEntityTypes, CreateEntityType)
+- `/v1/ControlPlane/Stores/{storeId}/EntityTypes/{entityTypeName}` (FetchEntityType, UpdateEntityType, DeleteEntityType)
+- The endpoints are in preview, hidden from the helper libraries and gated behind the `api.memory.2026Q3` beta feature.
+- The endpoints are in preview, hidden from the helper libraries and gated behind the `api.memory.2026Q3` beta feature.
+
+**Verify**
+- Add `Email.From`, `Email.FromName` and `Email.TemplateId` optional parameters to service create and update, and the `email` object (`from`, `from_name`, `template_id`) to the service response, behind the `api.verify.twilio-email.preview-enabled` beta flag.
+- Add `AitProtection` resource to the Verify Service to fetch and replace the AIT Protection configuration of a channel (`Enabled`, `Mode`).
+- Add `Include` optional parameter on Fetch Service. With `Include=validity_period`, the response adds `verification_expiration_time_in_minutes`, the number of minutes a verification created with the Service stays valid. The property is omitted from the Service resource otherwise.
+
+**Voice**
+- Add mediaTransformations to Recording Configuration.
+
+
 [2026-12-03] Version 9.14.0
 ---------------------------
 **Twiml**

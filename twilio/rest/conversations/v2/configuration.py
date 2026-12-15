@@ -997,6 +997,7 @@ class ConfigurationList(ListResource):
         :ivar status_callbacks: A list of webhook configurations.
         :ivar intelligence_configuration_ids: A list of Conversational Intelligence configuration IDs.
         :ivar memory_extraction_enabled: Whether memory extraction is enabled for conversations under this configuration. Defaults to false.
+        :ivar redaction_configuration_id: The ID of the redaction configuration applied to communications in this configuration's conversations.
         :ivar conversations_v1_bridge:
         """
 
@@ -1049,6 +1050,9 @@ class ConfigurationList(ListResource):
             self.memory_extraction_enabled: Optional[bool] = payload.get(
                 "memoryExtractionEnabled"
             )
+            self.redaction_configuration_id: Optional[str] = payload.get(
+                "redactionConfigurationId"
+            )
             self.conversations_v1_bridge: Optional[
                 ConfigurationList.CreateConfigurationRequestConversationsV1Bridge
             ] = (
@@ -1080,6 +1084,7 @@ class ConfigurationList(ListResource):
                 ),
                 "intelligenceConfigurationIds": self.intelligence_configuration_ids,
                 "memoryExtractionEnabled": self.memory_extraction_enabled,
+                "redactionConfigurationId": self.redaction_configuration_id,
                 "conversationsV1Bridge": (
                     self.conversations_v1_bridge.to_dict()
                     if self.conversations_v1_bridge is not None
@@ -1215,6 +1220,7 @@ class ConfigurationList(ListResource):
         :ivar status_callbacks:
         :ivar intelligence_configuration_ids: A list of Conversational Intelligence configuration IDs.
         :ivar memory_extraction_enabled: Whether memory extraction is enabled for conversations under this configuration.
+        :ivar redaction_configuration_id: The ID of the redaction configuration applied to communications in this configuration's conversations.
         :ivar conversations_v1_bridge:
         """
 
@@ -1266,6 +1272,9 @@ class ConfigurationList(ListResource):
             self.memory_extraction_enabled: Optional[bool] = payload.get(
                 "memoryExtractionEnabled"
             )
+            self.redaction_configuration_id: Optional[str] = payload.get(
+                "redactionConfigurationId"
+            )
             self.conversations_v1_bridge: Optional[
                 ConfigurationList.PatchConfigurationRequestConversationsV1Bridge
             ] = (
@@ -1297,6 +1306,7 @@ class ConfigurationList(ListResource):
                 ),
                 "intelligenceConfigurationIds": self.intelligence_configuration_ids,
                 "memoryExtractionEnabled": self.memory_extraction_enabled,
+                "redactionConfigurationId": self.redaction_configuration_id,
                 "conversationsV1Bridge": (
                     self.conversations_v1_bridge.to_dict()
                     if self.conversations_v1_bridge is not None
@@ -1378,6 +1388,7 @@ class ConfigurationList(ListResource):
         :ivar status_callbacks:
         :ivar intelligence_configuration_ids: A list of Conversational Intelligence configuration IDs.
         :ivar memory_extraction_enabled: Whether memory extraction is enabled for conversations under this configuration. Defaults to false.
+        :ivar redaction_configuration_id: The ID of the redaction configuration applied to communications in this configuration's conversations.
         :ivar conversations_v1_bridge:
         """
 
@@ -1430,6 +1441,9 @@ class ConfigurationList(ListResource):
             self.memory_extraction_enabled: Optional[bool] = payload.get(
                 "memoryExtractionEnabled"
             )
+            self.redaction_configuration_id: Optional[str] = payload.get(
+                "redactionConfigurationId"
+            )
             self.conversations_v1_bridge: Optional[
                 ConfigurationList.CreateConfigurationRequestConversationsV1Bridge
             ] = (
@@ -1461,6 +1475,7 @@ class ConfigurationList(ListResource):
                 ),
                 "intelligenceConfigurationIds": self.intelligence_configuration_ids,
                 "memoryExtractionEnabled": self.memory_extraction_enabled,
+                "redactionConfigurationId": self.redaction_configuration_id,
                 "conversationsV1Bridge": (
                     self.conversations_v1_bridge.to_dict()
                     if self.conversations_v1_bridge is not None

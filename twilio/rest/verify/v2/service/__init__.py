@@ -22,6 +22,7 @@ from twilio.base.list_resource import ListResource
 from twilio.base.version import Version
 from twilio.base.page import Page
 from twilio.rest.verify.v2.service.access_token import AccessTokenList
+from twilio.rest.verify.v2.service.ait_protection import AitProtectionList
 from twilio.rest.verify.v2.service.approve_challenge import ApproveChallengeList
 from twilio.rest.verify.v2.service.entity import EntityList
 from twilio.rest.verify.v2.service.messaging_configuration import (
@@ -54,6 +55,7 @@ class ServiceInstance(InstanceResource):
     :ivar default_template_sid:
     :ivar whatsapp:
     :ivar passkeys:
+    :ivar email:
     :ivar verify_event_subscription_enabled: Whether to allow verifications from the service to reach the stream-events sinks if configured
     :ivar date_created: The date and time in GMT when the resource was created specified in [RFC 2822](https://www.ietf.org/rfc/rfc2822.txt) format.
     :ivar date_updated: The date and time in GMT when the resource was last updated specified in [RFC 2822](https://www.ietf.org/rfc/rfc2822.txt) format.
@@ -88,6 +90,7 @@ class ServiceInstance(InstanceResource):
         self.default_template_sid: Optional[str] = payload.get("default_template_sid")
         self.whatsapp: Optional[Dict[str, object]] = payload.get("whatsapp")
         self.passkeys: Optional[Dict[str, object]] = payload.get("passkeys")
+        self.email: Optional[str] = payload.get("email")
         self.verify_event_subscription_enabled: Optional[bool] = payload.get(
             "verify_event_subscription_enabled"
         )
@@ -220,6 +223,9 @@ class ServiceInstance(InstanceResource):
         passkeys_authenticator_attachment: Union[str, object] = values.unset,
         passkeys_discoverable_credentials: Union[str, object] = values.unset,
         passkeys_user_verification: Union[str, object] = values.unset,
+        email_from: Union[str, object] = values.unset,
+        email_from_name: Union[str, object] = values.unset,
+        email_template_id: Union[str, object] = values.unset,
         verify_event_subscription_enabled: Union[bool, object] = values.unset,
     ) -> "ServiceInstance":
         """
@@ -250,6 +256,9 @@ class ServiceInstance(InstanceResource):
         :param passkeys_authenticator_attachment: The Authenticator Attachment for Passkeys. This is the type of authenticator that will be used to create Passkeys. It can be empty or it can have the values `platform`, `cross-platform` or `any`.
         :param passkeys_discoverable_credentials: Indicates whether credentials must be discoverable by the authenticator. It can be empty or it can have the values `required`, `preferred` or `discouraged`.
         :param passkeys_user_verification: The User Verification for Passkeys. This is the type of user verification that will be used to create Passkeys. It can be empty or it can have the values `required`, `preferred` or `discouraged`.
+        :param email_from: The email address to use as the sender of Verify emails for the service.
+        :param email_from_name: The name to display as the sender of Verify emails for the service.
+        :param email_template_id: The ID of the Twilio Email content template that Verify uses to build the emails of the service. Not to be confused with `DefaultTemplateSid`, a Verify template available for the SMS, RBM and WhatsApp channels.
         :param verify_event_subscription_enabled: Whether to allow verifications from the service to reach the stream-events sinks if configured
 
         :returns: The updated ServiceInstance
@@ -280,6 +289,9 @@ class ServiceInstance(InstanceResource):
             passkeys_authenticator_attachment=passkeys_authenticator_attachment,
             passkeys_discoverable_credentials=passkeys_discoverable_credentials,
             passkeys_user_verification=passkeys_user_verification,
+            email_from=email_from,
+            email_from_name=email_from_name,
+            email_template_id=email_template_id,
             verify_event_subscription_enabled=verify_event_subscription_enabled,
         )
 
@@ -310,6 +322,9 @@ class ServiceInstance(InstanceResource):
         passkeys_authenticator_attachment: Union[str, object] = values.unset,
         passkeys_discoverable_credentials: Union[str, object] = values.unset,
         passkeys_user_verification: Union[str, object] = values.unset,
+        email_from: Union[str, object] = values.unset,
+        email_from_name: Union[str, object] = values.unset,
+        email_template_id: Union[str, object] = values.unset,
         verify_event_subscription_enabled: Union[bool, object] = values.unset,
     ) -> "ServiceInstance":
         """
@@ -340,6 +355,9 @@ class ServiceInstance(InstanceResource):
         :param passkeys_authenticator_attachment: The Authenticator Attachment for Passkeys. This is the type of authenticator that will be used to create Passkeys. It can be empty or it can have the values `platform`, `cross-platform` or `any`.
         :param passkeys_discoverable_credentials: Indicates whether credentials must be discoverable by the authenticator. It can be empty or it can have the values `required`, `preferred` or `discouraged`.
         :param passkeys_user_verification: The User Verification for Passkeys. This is the type of user verification that will be used to create Passkeys. It can be empty or it can have the values `required`, `preferred` or `discouraged`.
+        :param email_from: The email address to use as the sender of Verify emails for the service.
+        :param email_from_name: The name to display as the sender of Verify emails for the service.
+        :param email_template_id: The ID of the Twilio Email content template that Verify uses to build the emails of the service. Not to be confused with `DefaultTemplateSid`, a Verify template available for the SMS, RBM and WhatsApp channels.
         :param verify_event_subscription_enabled: Whether to allow verifications from the service to reach the stream-events sinks if configured
 
         :returns: The updated ServiceInstance
@@ -370,6 +388,9 @@ class ServiceInstance(InstanceResource):
             passkeys_authenticator_attachment=passkeys_authenticator_attachment,
             passkeys_discoverable_credentials=passkeys_discoverable_credentials,
             passkeys_user_verification=passkeys_user_verification,
+            email_from=email_from,
+            email_from_name=email_from_name,
+            email_template_id=email_template_id,
             verify_event_subscription_enabled=verify_event_subscription_enabled,
         )
 
@@ -400,6 +421,9 @@ class ServiceInstance(InstanceResource):
         passkeys_authenticator_attachment: Union[str, object] = values.unset,
         passkeys_discoverable_credentials: Union[str, object] = values.unset,
         passkeys_user_verification: Union[str, object] = values.unset,
+        email_from: Union[str, object] = values.unset,
+        email_from_name: Union[str, object] = values.unset,
+        email_template_id: Union[str, object] = values.unset,
         verify_event_subscription_enabled: Union[bool, object] = values.unset,
     ) -> ApiResponse:
         """
@@ -430,6 +454,9 @@ class ServiceInstance(InstanceResource):
         :param passkeys_authenticator_attachment: The Authenticator Attachment for Passkeys. This is the type of authenticator that will be used to create Passkeys. It can be empty or it can have the values `platform`, `cross-platform` or `any`.
         :param passkeys_discoverable_credentials: Indicates whether credentials must be discoverable by the authenticator. It can be empty or it can have the values `required`, `preferred` or `discouraged`.
         :param passkeys_user_verification: The User Verification for Passkeys. This is the type of user verification that will be used to create Passkeys. It can be empty or it can have the values `required`, `preferred` or `discouraged`.
+        :param email_from: The email address to use as the sender of Verify emails for the service.
+        :param email_from_name: The name to display as the sender of Verify emails for the service.
+        :param email_template_id: The ID of the Twilio Email content template that Verify uses to build the emails of the service. Not to be confused with `DefaultTemplateSid`, a Verify template available for the SMS, RBM and WhatsApp channels.
         :param verify_event_subscription_enabled: Whether to allow verifications from the service to reach the stream-events sinks if configured
 
         :returns: ApiResponse with instance, status code, and headers
@@ -460,6 +487,9 @@ class ServiceInstance(InstanceResource):
             passkeys_authenticator_attachment=passkeys_authenticator_attachment,
             passkeys_discoverable_credentials=passkeys_discoverable_credentials,
             passkeys_user_verification=passkeys_user_verification,
+            email_from=email_from,
+            email_from_name=email_from_name,
+            email_template_id=email_template_id,
             verify_event_subscription_enabled=verify_event_subscription_enabled,
         )
 
@@ -490,6 +520,9 @@ class ServiceInstance(InstanceResource):
         passkeys_authenticator_attachment: Union[str, object] = values.unset,
         passkeys_discoverable_credentials: Union[str, object] = values.unset,
         passkeys_user_verification: Union[str, object] = values.unset,
+        email_from: Union[str, object] = values.unset,
+        email_from_name: Union[str, object] = values.unset,
+        email_template_id: Union[str, object] = values.unset,
         verify_event_subscription_enabled: Union[bool, object] = values.unset,
     ) -> ApiResponse:
         """
@@ -520,6 +553,9 @@ class ServiceInstance(InstanceResource):
         :param passkeys_authenticator_attachment: The Authenticator Attachment for Passkeys. This is the type of authenticator that will be used to create Passkeys. It can be empty or it can have the values `platform`, `cross-platform` or `any`.
         :param passkeys_discoverable_credentials: Indicates whether credentials must be discoverable by the authenticator. It can be empty or it can have the values `required`, `preferred` or `discouraged`.
         :param passkeys_user_verification: The User Verification for Passkeys. This is the type of user verification that will be used to create Passkeys. It can be empty or it can have the values `required`, `preferred` or `discouraged`.
+        :param email_from: The email address to use as the sender of Verify emails for the service.
+        :param email_from_name: The name to display as the sender of Verify emails for the service.
+        :param email_template_id: The ID of the Twilio Email content template that Verify uses to build the emails of the service. Not to be confused with `DefaultTemplateSid`, a Verify template available for the SMS, RBM and WhatsApp channels.
         :param verify_event_subscription_enabled: Whether to allow verifications from the service to reach the stream-events sinks if configured
 
         :returns: ApiResponse with instance, status code, and headers
@@ -550,6 +586,9 @@ class ServiceInstance(InstanceResource):
             passkeys_authenticator_attachment=passkeys_authenticator_attachment,
             passkeys_discoverable_credentials=passkeys_discoverable_credentials,
             passkeys_user_verification=passkeys_user_verification,
+            email_from=email_from,
+            email_from_name=email_from_name,
+            email_template_id=email_template_id,
             verify_event_subscription_enabled=verify_event_subscription_enabled,
         )
 
@@ -559,6 +598,13 @@ class ServiceInstance(InstanceResource):
         Access the access_tokens
         """
         return self._proxy.access_tokens
+
+    @property
+    def ait_protection(self) -> AitProtectionList:
+        """
+        Access the ait_protection
+        """
+        return self._proxy.ait_protection
 
     @property
     def approve_challenge(self) -> ApproveChallengeList:
@@ -658,6 +704,7 @@ class ServiceContext(InstanceContext):
         self._uri = "/Services/{sid}".format(**self._solution)
 
         self._access_tokens: Optional[AccessTokenList] = None
+        self._ait_protection: Optional[AitProtectionList] = None
         self._approve_challenge: Optional[ApproveChallengeList] = None
         self._entities: Optional[EntityList] = None
         self._messaging_configurations: Optional[MessagingConfigurationList] = None
@@ -854,6 +901,9 @@ class ServiceContext(InstanceContext):
         passkeys_authenticator_attachment: Union[str, object] = values.unset,
         passkeys_discoverable_credentials: Union[str, object] = values.unset,
         passkeys_user_verification: Union[str, object] = values.unset,
+        email_from: Union[str, object] = values.unset,
+        email_from_name: Union[str, object] = values.unset,
+        email_template_id: Union[str, object] = values.unset,
         verify_event_subscription_enabled: Union[bool, object] = values.unset,
     ) -> tuple:
         """
@@ -894,6 +944,9 @@ class ServiceContext(InstanceContext):
                 "Passkeys.AuthenticatorAttachment": passkeys_authenticator_attachment,
                 "Passkeys.DiscoverableCredentials": passkeys_discoverable_credentials,
                 "Passkeys.UserVerification": passkeys_user_verification,
+                "Email.From": email_from,
+                "Email.FromName": email_from_name,
+                "Email.TemplateId": email_template_id,
                 "VerifyEventSubscriptionEnabled": serialize.boolean_to_string(
                     verify_event_subscription_enabled
                 ),
@@ -936,6 +989,9 @@ class ServiceContext(InstanceContext):
         passkeys_authenticator_attachment: Union[str, object] = values.unset,
         passkeys_discoverable_credentials: Union[str, object] = values.unset,
         passkeys_user_verification: Union[str, object] = values.unset,
+        email_from: Union[str, object] = values.unset,
+        email_from_name: Union[str, object] = values.unset,
+        email_template_id: Union[str, object] = values.unset,
         verify_event_subscription_enabled: Union[bool, object] = values.unset,
     ) -> ServiceInstance:
         """
@@ -966,6 +1022,9 @@ class ServiceContext(InstanceContext):
         :param passkeys_authenticator_attachment: The Authenticator Attachment for Passkeys. This is the type of authenticator that will be used to create Passkeys. It can be empty or it can have the values `platform`, `cross-platform` or `any`.
         :param passkeys_discoverable_credentials: Indicates whether credentials must be discoverable by the authenticator. It can be empty or it can have the values `required`, `preferred` or `discouraged`.
         :param passkeys_user_verification: The User Verification for Passkeys. This is the type of user verification that will be used to create Passkeys. It can be empty or it can have the values `required`, `preferred` or `discouraged`.
+        :param email_from: The email address to use as the sender of Verify emails for the service.
+        :param email_from_name: The name to display as the sender of Verify emails for the service.
+        :param email_template_id: The ID of the Twilio Email content template that Verify uses to build the emails of the service. Not to be confused with `DefaultTemplateSid`, a Verify template available for the SMS, RBM and WhatsApp channels.
         :param verify_event_subscription_enabled: Whether to allow verifications from the service to reach the stream-events sinks if configured
 
         :returns: The updated ServiceInstance
@@ -996,6 +1055,9 @@ class ServiceContext(InstanceContext):
             passkeys_authenticator_attachment=passkeys_authenticator_attachment,
             passkeys_discoverable_credentials=passkeys_discoverable_credentials,
             passkeys_user_verification=passkeys_user_verification,
+            email_from=email_from,
+            email_from_name=email_from_name,
+            email_template_id=email_template_id,
             verify_event_subscription_enabled=verify_event_subscription_enabled,
         )
         return ServiceInstance(self._version, payload, sid=self._solution["sid"])
@@ -1027,6 +1089,9 @@ class ServiceContext(InstanceContext):
         passkeys_authenticator_attachment: Union[str, object] = values.unset,
         passkeys_discoverable_credentials: Union[str, object] = values.unset,
         passkeys_user_verification: Union[str, object] = values.unset,
+        email_from: Union[str, object] = values.unset,
+        email_from_name: Union[str, object] = values.unset,
+        email_template_id: Union[str, object] = values.unset,
         verify_event_subscription_enabled: Union[bool, object] = values.unset,
     ) -> ApiResponse:
         """
@@ -1057,6 +1122,9 @@ class ServiceContext(InstanceContext):
         :param passkeys_authenticator_attachment: The Authenticator Attachment for Passkeys. This is the type of authenticator that will be used to create Passkeys. It can be empty or it can have the values `platform`, `cross-platform` or `any`.
         :param passkeys_discoverable_credentials: Indicates whether credentials must be discoverable by the authenticator. It can be empty or it can have the values `required`, `preferred` or `discouraged`.
         :param passkeys_user_verification: The User Verification for Passkeys. This is the type of user verification that will be used to create Passkeys. It can be empty or it can have the values `required`, `preferred` or `discouraged`.
+        :param email_from: The email address to use as the sender of Verify emails for the service.
+        :param email_from_name: The name to display as the sender of Verify emails for the service.
+        :param email_template_id: The ID of the Twilio Email content template that Verify uses to build the emails of the service. Not to be confused with `DefaultTemplateSid`, a Verify template available for the SMS, RBM and WhatsApp channels.
         :param verify_event_subscription_enabled: Whether to allow verifications from the service to reach the stream-events sinks if configured
 
         :returns: ApiResponse with instance, status code, and headers
@@ -1087,6 +1155,9 @@ class ServiceContext(InstanceContext):
             passkeys_authenticator_attachment=passkeys_authenticator_attachment,
             passkeys_discoverable_credentials=passkeys_discoverable_credentials,
             passkeys_user_verification=passkeys_user_verification,
+            email_from=email_from,
+            email_from_name=email_from_name,
+            email_template_id=email_template_id,
             verify_event_subscription_enabled=verify_event_subscription_enabled,
         )
         instance = ServiceInstance(self._version, payload, sid=self._solution["sid"])
@@ -1119,6 +1190,9 @@ class ServiceContext(InstanceContext):
         passkeys_authenticator_attachment: Union[str, object] = values.unset,
         passkeys_discoverable_credentials: Union[str, object] = values.unset,
         passkeys_user_verification: Union[str, object] = values.unset,
+        email_from: Union[str, object] = values.unset,
+        email_from_name: Union[str, object] = values.unset,
+        email_template_id: Union[str, object] = values.unset,
         verify_event_subscription_enabled: Union[bool, object] = values.unset,
     ) -> tuple:
         """
@@ -1159,6 +1233,9 @@ class ServiceContext(InstanceContext):
                 "Passkeys.AuthenticatorAttachment": passkeys_authenticator_attachment,
                 "Passkeys.DiscoverableCredentials": passkeys_discoverable_credentials,
                 "Passkeys.UserVerification": passkeys_user_verification,
+                "Email.From": email_from,
+                "Email.FromName": email_from_name,
+                "Email.TemplateId": email_template_id,
                 "VerifyEventSubscriptionEnabled": serialize.boolean_to_string(
                     verify_event_subscription_enabled
                 ),
@@ -1201,6 +1278,9 @@ class ServiceContext(InstanceContext):
         passkeys_authenticator_attachment: Union[str, object] = values.unset,
         passkeys_discoverable_credentials: Union[str, object] = values.unset,
         passkeys_user_verification: Union[str, object] = values.unset,
+        email_from: Union[str, object] = values.unset,
+        email_from_name: Union[str, object] = values.unset,
+        email_template_id: Union[str, object] = values.unset,
         verify_event_subscription_enabled: Union[bool, object] = values.unset,
     ) -> ServiceInstance:
         """
@@ -1231,6 +1311,9 @@ class ServiceContext(InstanceContext):
         :param passkeys_authenticator_attachment: The Authenticator Attachment for Passkeys. This is the type of authenticator that will be used to create Passkeys. It can be empty or it can have the values `platform`, `cross-platform` or `any`.
         :param passkeys_discoverable_credentials: Indicates whether credentials must be discoverable by the authenticator. It can be empty or it can have the values `required`, `preferred` or `discouraged`.
         :param passkeys_user_verification: The User Verification for Passkeys. This is the type of user verification that will be used to create Passkeys. It can be empty or it can have the values `required`, `preferred` or `discouraged`.
+        :param email_from: The email address to use as the sender of Verify emails for the service.
+        :param email_from_name: The name to display as the sender of Verify emails for the service.
+        :param email_template_id: The ID of the Twilio Email content template that Verify uses to build the emails of the service. Not to be confused with `DefaultTemplateSid`, a Verify template available for the SMS, RBM and WhatsApp channels.
         :param verify_event_subscription_enabled: Whether to allow verifications from the service to reach the stream-events sinks if configured
 
         :returns: The updated ServiceInstance
@@ -1261,6 +1344,9 @@ class ServiceContext(InstanceContext):
             passkeys_authenticator_attachment=passkeys_authenticator_attachment,
             passkeys_discoverable_credentials=passkeys_discoverable_credentials,
             passkeys_user_verification=passkeys_user_verification,
+            email_from=email_from,
+            email_from_name=email_from_name,
+            email_template_id=email_template_id,
             verify_event_subscription_enabled=verify_event_subscription_enabled,
         )
         return ServiceInstance(self._version, payload, sid=self._solution["sid"])
@@ -1292,6 +1378,9 @@ class ServiceContext(InstanceContext):
         passkeys_authenticator_attachment: Union[str, object] = values.unset,
         passkeys_discoverable_credentials: Union[str, object] = values.unset,
         passkeys_user_verification: Union[str, object] = values.unset,
+        email_from: Union[str, object] = values.unset,
+        email_from_name: Union[str, object] = values.unset,
+        email_template_id: Union[str, object] = values.unset,
         verify_event_subscription_enabled: Union[bool, object] = values.unset,
     ) -> ApiResponse:
         """
@@ -1322,6 +1411,9 @@ class ServiceContext(InstanceContext):
         :param passkeys_authenticator_attachment: The Authenticator Attachment for Passkeys. This is the type of authenticator that will be used to create Passkeys. It can be empty or it can have the values `platform`, `cross-platform` or `any`.
         :param passkeys_discoverable_credentials: Indicates whether credentials must be discoverable by the authenticator. It can be empty or it can have the values `required`, `preferred` or `discouraged`.
         :param passkeys_user_verification: The User Verification for Passkeys. This is the type of user verification that will be used to create Passkeys. It can be empty or it can have the values `required`, `preferred` or `discouraged`.
+        :param email_from: The email address to use as the sender of Verify emails for the service.
+        :param email_from_name: The name to display as the sender of Verify emails for the service.
+        :param email_template_id: The ID of the Twilio Email content template that Verify uses to build the emails of the service. Not to be confused with `DefaultTemplateSid`, a Verify template available for the SMS, RBM and WhatsApp channels.
         :param verify_event_subscription_enabled: Whether to allow verifications from the service to reach the stream-events sinks if configured
 
         :returns: ApiResponse with instance, status code, and headers
@@ -1352,6 +1444,9 @@ class ServiceContext(InstanceContext):
             passkeys_authenticator_attachment=passkeys_authenticator_attachment,
             passkeys_discoverable_credentials=passkeys_discoverable_credentials,
             passkeys_user_verification=passkeys_user_verification,
+            email_from=email_from,
+            email_from_name=email_from_name,
+            email_template_id=email_template_id,
             verify_event_subscription_enabled=verify_event_subscription_enabled,
         )
         instance = ServiceInstance(self._version, payload, sid=self._solution["sid"])
@@ -1368,6 +1463,18 @@ class ServiceContext(InstanceContext):
                 self._solution["sid"],
             )
         return self._access_tokens
+
+    @property
+    def ait_protection(self) -> AitProtectionList:
+        """
+        Access the ait_protection
+        """
+        if self._ait_protection is None:
+            self._ait_protection = AitProtectionList(
+                self._version,
+                self._solution["sid"],
+            )
+        return self._ait_protection
 
     @property
     def approve_challenge(self) -> ApproveChallengeList:
@@ -1559,6 +1666,9 @@ class ServiceList(ListResource):
         passkeys_authenticator_attachment: Union[str, object] = values.unset,
         passkeys_discoverable_credentials: Union[str, object] = values.unset,
         passkeys_user_verification: Union[str, object] = values.unset,
+        email_from: Union[str, object] = values.unset,
+        email_from_name: Union[str, object] = values.unset,
+        email_template_id: Union[str, object] = values.unset,
         verify_event_subscription_enabled: Union[bool, object] = values.unset,
     ) -> tuple:
         """
@@ -1599,6 +1709,9 @@ class ServiceList(ListResource):
                 "Passkeys.AuthenticatorAttachment": passkeys_authenticator_attachment,
                 "Passkeys.DiscoverableCredentials": passkeys_discoverable_credentials,
                 "Passkeys.UserVerification": passkeys_user_verification,
+                "Email.From": email_from,
+                "Email.FromName": email_from_name,
+                "Email.TemplateId": email_template_id,
                 "VerifyEventSubscriptionEnabled": serialize.boolean_to_string(
                     verify_event_subscription_enabled
                 ),
@@ -1641,6 +1754,9 @@ class ServiceList(ListResource):
         passkeys_authenticator_attachment: Union[str, object] = values.unset,
         passkeys_discoverable_credentials: Union[str, object] = values.unset,
         passkeys_user_verification: Union[str, object] = values.unset,
+        email_from: Union[str, object] = values.unset,
+        email_from_name: Union[str, object] = values.unset,
+        email_template_id: Union[str, object] = values.unset,
         verify_event_subscription_enabled: Union[bool, object] = values.unset,
     ) -> ServiceInstance:
         """
@@ -1671,6 +1787,9 @@ class ServiceList(ListResource):
         :param passkeys_authenticator_attachment: The Authenticator Attachment for Passkeys. This is the type of authenticator that will be used to create Passkeys. It can be empty or it can have the values `platform`, `cross-platform` or `any`.
         :param passkeys_discoverable_credentials: Indicates whether credentials must be discoverable by the authenticator. It can be empty or it can have the values `required`, `preferred` or `discouraged`.
         :param passkeys_user_verification: The User Verification for Passkeys. This is the type of user verification that will be used to create Passkeys. It can be empty or it can have the values `required`, `preferred` or `discouraged`.
+        :param email_from: The email address to use as the sender of Verify emails for the service.
+        :param email_from_name: The name to display as the sender of Verify emails for the service.
+        :param email_template_id: The ID of the Twilio Email content template that Verify uses to build the emails of the service. Not to be confused with `DefaultTemplateSid`, a Verify template available for the SMS, RBM and WhatsApp channels.
         :param verify_event_subscription_enabled: Whether to allow verifications from the service to reach the stream-events sinks if configured
 
         :returns: The created ServiceInstance
@@ -1701,6 +1820,9 @@ class ServiceList(ListResource):
             passkeys_authenticator_attachment=passkeys_authenticator_attachment,
             passkeys_discoverable_credentials=passkeys_discoverable_credentials,
             passkeys_user_verification=passkeys_user_verification,
+            email_from=email_from,
+            email_from_name=email_from_name,
+            email_template_id=email_template_id,
             verify_event_subscription_enabled=verify_event_subscription_enabled,
         )
         return ServiceInstance(self._version, payload)
@@ -1732,6 +1854,9 @@ class ServiceList(ListResource):
         passkeys_authenticator_attachment: Union[str, object] = values.unset,
         passkeys_discoverable_credentials: Union[str, object] = values.unset,
         passkeys_user_verification: Union[str, object] = values.unset,
+        email_from: Union[str, object] = values.unset,
+        email_from_name: Union[str, object] = values.unset,
+        email_template_id: Union[str, object] = values.unset,
         verify_event_subscription_enabled: Union[bool, object] = values.unset,
     ) -> ApiResponse:
         """
@@ -1762,6 +1887,9 @@ class ServiceList(ListResource):
         :param passkeys_authenticator_attachment: The Authenticator Attachment for Passkeys. This is the type of authenticator that will be used to create Passkeys. It can be empty or it can have the values `platform`, `cross-platform` or `any`.
         :param passkeys_discoverable_credentials: Indicates whether credentials must be discoverable by the authenticator. It can be empty or it can have the values `required`, `preferred` or `discouraged`.
         :param passkeys_user_verification: The User Verification for Passkeys. This is the type of user verification that will be used to create Passkeys. It can be empty or it can have the values `required`, `preferred` or `discouraged`.
+        :param email_from: The email address to use as the sender of Verify emails for the service.
+        :param email_from_name: The name to display as the sender of Verify emails for the service.
+        :param email_template_id: The ID of the Twilio Email content template that Verify uses to build the emails of the service. Not to be confused with `DefaultTemplateSid`, a Verify template available for the SMS, RBM and WhatsApp channels.
         :param verify_event_subscription_enabled: Whether to allow verifications from the service to reach the stream-events sinks if configured
 
         :returns: ApiResponse with instance, status code, and headers
@@ -1792,6 +1920,9 @@ class ServiceList(ListResource):
             passkeys_authenticator_attachment=passkeys_authenticator_attachment,
             passkeys_discoverable_credentials=passkeys_discoverable_credentials,
             passkeys_user_verification=passkeys_user_verification,
+            email_from=email_from,
+            email_from_name=email_from_name,
+            email_template_id=email_template_id,
             verify_event_subscription_enabled=verify_event_subscription_enabled,
         )
         instance = ServiceInstance(self._version, payload)
@@ -1824,6 +1955,9 @@ class ServiceList(ListResource):
         passkeys_authenticator_attachment: Union[str, object] = values.unset,
         passkeys_discoverable_credentials: Union[str, object] = values.unset,
         passkeys_user_verification: Union[str, object] = values.unset,
+        email_from: Union[str, object] = values.unset,
+        email_from_name: Union[str, object] = values.unset,
+        email_template_id: Union[str, object] = values.unset,
         verify_event_subscription_enabled: Union[bool, object] = values.unset,
     ) -> tuple:
         """
@@ -1864,6 +1998,9 @@ class ServiceList(ListResource):
                 "Passkeys.AuthenticatorAttachment": passkeys_authenticator_attachment,
                 "Passkeys.DiscoverableCredentials": passkeys_discoverable_credentials,
                 "Passkeys.UserVerification": passkeys_user_verification,
+                "Email.From": email_from,
+                "Email.FromName": email_from_name,
+                "Email.TemplateId": email_template_id,
                 "VerifyEventSubscriptionEnabled": serialize.boolean_to_string(
                     verify_event_subscription_enabled
                 ),
@@ -1906,6 +2043,9 @@ class ServiceList(ListResource):
         passkeys_authenticator_attachment: Union[str, object] = values.unset,
         passkeys_discoverable_credentials: Union[str, object] = values.unset,
         passkeys_user_verification: Union[str, object] = values.unset,
+        email_from: Union[str, object] = values.unset,
+        email_from_name: Union[str, object] = values.unset,
+        email_template_id: Union[str, object] = values.unset,
         verify_event_subscription_enabled: Union[bool, object] = values.unset,
     ) -> ServiceInstance:
         """
@@ -1936,6 +2076,9 @@ class ServiceList(ListResource):
         :param passkeys_authenticator_attachment: The Authenticator Attachment for Passkeys. This is the type of authenticator that will be used to create Passkeys. It can be empty or it can have the values `platform`, `cross-platform` or `any`.
         :param passkeys_discoverable_credentials: Indicates whether credentials must be discoverable by the authenticator. It can be empty or it can have the values `required`, `preferred` or `discouraged`.
         :param passkeys_user_verification: The User Verification for Passkeys. This is the type of user verification that will be used to create Passkeys. It can be empty or it can have the values `required`, `preferred` or `discouraged`.
+        :param email_from: The email address to use as the sender of Verify emails for the service.
+        :param email_from_name: The name to display as the sender of Verify emails for the service.
+        :param email_template_id: The ID of the Twilio Email content template that Verify uses to build the emails of the service. Not to be confused with `DefaultTemplateSid`, a Verify template available for the SMS, RBM and WhatsApp channels.
         :param verify_event_subscription_enabled: Whether to allow verifications from the service to reach the stream-events sinks if configured
 
         :returns: The created ServiceInstance
@@ -1966,6 +2109,9 @@ class ServiceList(ListResource):
             passkeys_authenticator_attachment=passkeys_authenticator_attachment,
             passkeys_discoverable_credentials=passkeys_discoverable_credentials,
             passkeys_user_verification=passkeys_user_verification,
+            email_from=email_from,
+            email_from_name=email_from_name,
+            email_template_id=email_template_id,
             verify_event_subscription_enabled=verify_event_subscription_enabled,
         )
         return ServiceInstance(self._version, payload)
@@ -1997,6 +2143,9 @@ class ServiceList(ListResource):
         passkeys_authenticator_attachment: Union[str, object] = values.unset,
         passkeys_discoverable_credentials: Union[str, object] = values.unset,
         passkeys_user_verification: Union[str, object] = values.unset,
+        email_from: Union[str, object] = values.unset,
+        email_from_name: Union[str, object] = values.unset,
+        email_template_id: Union[str, object] = values.unset,
         verify_event_subscription_enabled: Union[bool, object] = values.unset,
     ) -> ApiResponse:
         """
@@ -2027,6 +2176,9 @@ class ServiceList(ListResource):
         :param passkeys_authenticator_attachment: The Authenticator Attachment for Passkeys. This is the type of authenticator that will be used to create Passkeys. It can be empty or it can have the values `platform`, `cross-platform` or `any`.
         :param passkeys_discoverable_credentials: Indicates whether credentials must be discoverable by the authenticator. It can be empty or it can have the values `required`, `preferred` or `discouraged`.
         :param passkeys_user_verification: The User Verification for Passkeys. This is the type of user verification that will be used to create Passkeys. It can be empty or it can have the values `required`, `preferred` or `discouraged`.
+        :param email_from: The email address to use as the sender of Verify emails for the service.
+        :param email_from_name: The name to display as the sender of Verify emails for the service.
+        :param email_template_id: The ID of the Twilio Email content template that Verify uses to build the emails of the service. Not to be confused with `DefaultTemplateSid`, a Verify template available for the SMS, RBM and WhatsApp channels.
         :param verify_event_subscription_enabled: Whether to allow verifications from the service to reach the stream-events sinks if configured
 
         :returns: ApiResponse with instance, status code, and headers
@@ -2057,6 +2209,9 @@ class ServiceList(ListResource):
             passkeys_authenticator_attachment=passkeys_authenticator_attachment,
             passkeys_discoverable_credentials=passkeys_discoverable_credentials,
             passkeys_user_verification=passkeys_user_verification,
+            email_from=email_from,
+            email_from_name=email_from_name,
+            email_template_id=email_template_id,
             verify_event_subscription_enabled=verify_event_subscription_enabled,
         )
         instance = ServiceInstance(self._version, payload)

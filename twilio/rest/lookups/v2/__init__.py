@@ -16,6 +16,7 @@ from typing import Optional
 from twilio.base.version import Version
 from twilio.base.domain import Domain
 from twilio.rest.lookups.v2.bucket import BucketList
+from twilio.rest.lookups.v2.job import JobList
 from twilio.rest.lookups.v2.lookup_override import LookupOverrideList
 from twilio.rest.lookups.v2.phone_number import PhoneNumberList
 from twilio.rest.lookups.v2.query import QueryList
@@ -32,6 +33,7 @@ class V2(Version):
         """
         super().__init__(domain, "v2")
         self._bucket: Optional[BucketList] = None
+        self._jobs: Optional[JobList] = None
         self._lookup_overrides: Optional[LookupOverrideList] = None
         self._phone_numbers: Optional[PhoneNumberList] = None
         self._query: Optional[QueryList] = None
@@ -42,6 +44,12 @@ class V2(Version):
         if self._bucket is None:
             self._bucket = BucketList(self)
         return self._bucket
+
+    @property
+    def jobs(self) -> JobList:
+        if self._jobs is None:
+            self._jobs = JobList(self)
+        return self._jobs
 
     @property
     def lookup_overrides(self) -> LookupOverrideList:

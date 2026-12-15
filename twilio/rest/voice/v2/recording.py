@@ -51,6 +51,7 @@ class RecordingInstance(InstanceResource):
         :ivar call_recording_status_callback:
         :ivar conference_recording_status_callback:
         :ivar features: The features to apply to this recording.
+        :ivar media_transformations: The media transformations to apply to this recording.
         """
 
         def __init__(self, payload: Dict[str, Any]):
@@ -97,6 +98,22 @@ class RecordingInstance(InstanceResource):
                 if payload.get("features") is not None
                 else None
             )
+            self.media_transformations: Optional[
+                List[RecordingList.VoiceV2ConfigurationRecordingMediaTransformation]
+            ] = (
+                [
+                    (
+                        RecordingList.VoiceV2ConfigurationRecordingMediaTransformation(
+                            item
+                        )
+                        if isinstance(item, dict)
+                        else item
+                    )
+                    for item in payload.get("mediaTransformations")
+                ]
+                if payload.get("mediaTransformations") is not None
+                else None
+            )
 
         def to_dict(self):
             return {
@@ -121,6 +138,14 @@ class RecordingInstance(InstanceResource):
                     if self.features is not None
                     else None
                 ),
+                "mediaTransformations": (
+                    [
+                        media_transformations.to_dict()
+                        for media_transformations in self.media_transformations
+                    ]
+                    if self.media_transformations is not None
+                    else None
+                ),
             }
 
     class VoiceV2ConfigurationRecordingFeature(object):
@@ -140,6 +165,28 @@ class RecordingInstance(InstanceResource):
             return {
                 "type": self.type,
                 "featureId": self.feature_id,
+                "description": self.description,
+            }
+
+    class VoiceV2ConfigurationRecordingMediaTransformation(object):
+        """
+        :ivar type: The type of media transformation.
+        :ivar media_transformation_id: The ID of the media transformation.
+        :ivar description: The description of the media transformation.
+        """
+
+        def __init__(self, payload: Dict[str, Any]):
+
+            self.type: Optional[str] = payload.get("type")
+            self.media_transformation_id: Optional[str] = payload.get(
+                "mediaTransformationId"
+            )
+            self.description: Optional[str] = payload.get("description")
+
+        def to_dict(self):
+            return {
+                "type": self.type,
+                "mediaTransformationId": self.media_transformation_id,
                 "description": self.description,
             }
 
@@ -433,6 +480,7 @@ class RecordingContext(InstanceContext):
         :ivar call_recording_status_callback:
         :ivar conference_recording_status_callback:
         :ivar features: The features to apply to this recording.
+        :ivar media_transformations: The media transformations to apply to this recording.
         """
 
         def __init__(self, payload: Dict[str, Any]):
@@ -479,6 +527,22 @@ class RecordingContext(InstanceContext):
                 if payload.get("features") is not None
                 else None
             )
+            self.media_transformations: Optional[
+                List[RecordingList.VoiceV2ConfigurationRecordingMediaTransformation]
+            ] = (
+                [
+                    (
+                        RecordingList.VoiceV2ConfigurationRecordingMediaTransformation(
+                            item
+                        )
+                        if isinstance(item, dict)
+                        else item
+                    )
+                    for item in payload.get("mediaTransformations")
+                ]
+                if payload.get("mediaTransformations") is not None
+                else None
+            )
 
         def to_dict(self):
             return {
@@ -503,6 +567,14 @@ class RecordingContext(InstanceContext):
                     if self.features is not None
                     else None
                 ),
+                "mediaTransformations": (
+                    [
+                        media_transformations.to_dict()
+                        for media_transformations in self.media_transformations
+                    ]
+                    if self.media_transformations is not None
+                    else None
+                ),
             }
 
     class VoiceV2ConfigurationRecordingFeature(object):
@@ -522,6 +594,28 @@ class RecordingContext(InstanceContext):
             return {
                 "type": self.type,
                 "featureId": self.feature_id,
+                "description": self.description,
+            }
+
+    class VoiceV2ConfigurationRecordingMediaTransformation(object):
+        """
+        :ivar type: The type of media transformation.
+        :ivar media_transformation_id: The ID of the media transformation.
+        :ivar description: The description of the media transformation.
+        """
+
+        def __init__(self, payload: Dict[str, Any]):
+
+            self.type: Optional[str] = payload.get("type")
+            self.media_transformation_id: Optional[str] = payload.get(
+                "mediaTransformationId"
+            )
+            self.description: Optional[str] = payload.get("description")
+
+        def to_dict(self):
+            return {
+                "type": self.type,
+                "mediaTransformationId": self.media_transformation_id,
                 "description": self.description,
             }
 
@@ -933,6 +1027,7 @@ class RecordingList(ListResource):
         :ivar call_recording_status_callback:
         :ivar conference_recording_status_callback:
         :ivar features: The features to apply to this recording.
+        :ivar media_transformations: The media transformations to apply to this recording.
         """
 
         def __init__(self, payload: Dict[str, Any]):
@@ -979,6 +1074,22 @@ class RecordingList(ListResource):
                 if payload.get("features") is not None
                 else None
             )
+            self.media_transformations: Optional[
+                List[RecordingList.VoiceV2ConfigurationRecordingMediaTransformation]
+            ] = (
+                [
+                    (
+                        RecordingList.VoiceV2ConfigurationRecordingMediaTransformation(
+                            item
+                        )
+                        if isinstance(item, dict)
+                        else item
+                    )
+                    for item in payload.get("mediaTransformations")
+                ]
+                if payload.get("mediaTransformations") is not None
+                else None
+            )
 
         def to_dict(self):
             return {
@@ -1003,6 +1114,14 @@ class RecordingList(ListResource):
                     if self.features is not None
                     else None
                 ),
+                "mediaTransformations": (
+                    [
+                        media_transformations.to_dict()
+                        for media_transformations in self.media_transformations
+                    ]
+                    if self.media_transformations is not None
+                    else None
+                ),
             }
 
     class VoiceV2ConfigurationRecordingFeature(object):
@@ -1022,6 +1141,28 @@ class RecordingList(ListResource):
             return {
                 "type": self.type,
                 "featureId": self.feature_id,
+                "description": self.description,
+            }
+
+    class VoiceV2ConfigurationRecordingMediaTransformation(object):
+        """
+        :ivar type: The type of media transformation.
+        :ivar media_transformation_id: The ID of the media transformation.
+        :ivar description: The description of the media transformation.
+        """
+
+        def __init__(self, payload: Dict[str, Any]):
+
+            self.type: Optional[str] = payload.get("type")
+            self.media_transformation_id: Optional[str] = payload.get(
+                "mediaTransformationId"
+            )
+            self.description: Optional[str] = payload.get("description")
+
+        def to_dict(self):
+            return {
+                "type": self.type,
+                "mediaTransformationId": self.media_transformation_id,
                 "description": self.description,
             }
 
