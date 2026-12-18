@@ -1,5 +1,5 @@
 import unittest
-from unittest.mock import Mock
+from unittest.mock import AsyncMock, Mock
 from tests import IntegrationTestCase
 from tests.holodeck import Request
 from twilio.base.exceptions import TwilioException
@@ -635,17 +635,18 @@ class TokenPaginationAsyncTest(unittest.IsolatedAsyncioTestCase):
 
     async def test_get_page_async_with_valid_token(self):
         """Test _get_page_async() with a valid token"""
-        self.version.page = Mock(return_value=self.next_response)
+        self.version.page_async = AsyncMock(return_value=self.next_response)
 
         result = await self.page._get_page_async("token_page2")
 
         self.assertIsNotNone(result)
         self.assertIsInstance(result, MockTokenPaginationPage)
-        self.version.page.assert_called_once_with(
+        self.version.page_async.assert_called_once_with(
             method="GET",
             uri="/Accounts/ACxxxx/Resources.json",
             params={"pageToken": "token_page2"},
         )
+        self.version.page.assert_not_called()
 
     async def test_get_page_async_with_none_token(self):
         """Test _get_page_async() with None token returns None"""
@@ -665,7 +666,7 @@ class TokenPaginationAsyncTest(unittest.IsolatedAsyncioTestCase):
 
     async def test_next_page_async(self):
         """Test next_page_async() navigates to next page"""
-        self.version.page = Mock(return_value=self.next_response)
+        self.version.page_async = AsyncMock(return_value=self.next_response)
 
         next_page = await self.page.next_page_async()
 
@@ -704,7 +705,7 @@ class TokenPaginationAsyncTest(unittest.IsolatedAsyncioTestCase):
 
     async def test_previous_page_async(self):
         """Test previous_page_async() navigates to previous page"""
-        self.version.page = Mock(return_value=self.prev_response)
+        self.version.page_async = AsyncMock(return_value=self.prev_response)
 
         prev_page = await self.page_with_prev.previous_page_async()
 
@@ -731,14 +732,14 @@ class TokenPaginationAsyncTest(unittest.IsolatedAsyncioTestCase):
             self.solution,
         )
 
-        self.version.page = Mock(return_value=self.next_response)
+        self.version.page_async = AsyncMock(return_value=self.next_response)
 
         # Fetch the next page
         result = await page_with_params._get_page_async("token_page2")
 
         # Verify that the initial params are preserved and pageToken is added
         self.assertIsNotNone(result)
-        self.version.page.assert_called_once_with(
+        self.version.page_async.assert_called_once_with(
             method="GET",
             uri="/Accounts/ACxxxx/Resources.json",
             params={"status": "active", "limit": 50, "pageToken": "token_page2"},
