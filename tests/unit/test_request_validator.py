@@ -89,6 +89,20 @@ class ValidationTest(unittest.TestCase):
         uri = self.uri.replace(".com", ".com:1234").replace("https", "http")
         assert self.validator.validate(uri, self.params, expected)
 
+    def test_validation_removes_port_with_credentials(self):
+        uri = "https://user:pass@mycompany.com/myapp.php?foo=1&bar=2"
+        expected = self.validator.compute_signature(uri, self.params)
+        assert self.validator.validate(
+            uri.replace(".com", ".com:1234"), self.params, expected
+        )
+
+    def test_validation_removes_port_with_ipv6_host(self):
+        uri = "https://[2001:db8::1]/myapp.php?foo=1&bar=2"
+        expected = self.validator.compute_signature(uri, self.params)
+        assert self.validator.validate(
+            uri.replace("]/", "]:1234/"), self.params, expected
+        )
+
     def test_validation_adds_port_on_https(self):
         expected = "kvajT1Ptam85bY51eRf/AJRuM3w="  # hash of uri with port 443
         assert self.validator.validate(self.uri, self.params, expected)
