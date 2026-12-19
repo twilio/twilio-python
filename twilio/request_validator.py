@@ -46,7 +46,8 @@ def remove_port(uri):
     if not uri.port:
         return uri.geturl()
 
-    new_netloc = uri.netloc.split(":")[0]
+    # Strip only the trailing ":port", keeping any userinfo or IPv6 brackets
+    new_netloc = uri.netloc.rsplit(":", 1)[0]
     new_uri = uri._replace(netloc=new_netloc)
 
     return new_uri.geturl()
