@@ -84,6 +84,11 @@ class StreamTestCase(IntegrationTestCase):
 
         self.assertEqual(len(messages), 3)
 
+    def test_stream_zero_limit(self):
+        limits = self.version.read_limits(limit=0, page_size=2)
+        self.assertEqual(limits["limit"], 0)
+        self.assertEqual(list(self.version.stream(self.page, limit=0)), [])
+
     def test_stream_page_limit(self):
         messages = list(self.version.stream(self.page, page_limit=1))
 
@@ -921,6 +926,12 @@ class AsyncVersionTestCase(aiounittest.AsyncTestCase):
         self.client = Client(
             "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "AUTHTOKEN", http_client=self.holodeck
         )
+
+    async def test_stream_async_zero_limit(self):
+        version = self.client.api.v2010
+        page = TestPage(version, Response(200, '{"messages": [{"body": "one"}]}'), {})
+        messages = [message async for message in version.stream_async(page, limit=0)]
+        self.assertEqual(messages, [])
 
     async def test_fetch_with_response_info_async(self):
         """Test fetch_with_response_info_async method"""
