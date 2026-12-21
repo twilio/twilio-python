@@ -586,7 +586,7 @@ class Version(object):
             page_size = limit
 
         return {
-            "limit": limit or values.unset,
+            "limit": limit if limit is not None else values.unset,
             "page_size": page_size or values.unset,
         }
 
@@ -717,6 +717,9 @@ class Version(object):
         :param limit: The max number of records to read.
         :param page_limit: The max number of pages to read.
         """
+        if limit == 0:
+            return
+
         current_record = 1
         current_page = 1
 
@@ -750,6 +753,9 @@ class Version(object):
         :param limit: The max number of records to read.
         :param page_limit: The max number of pages to read.
         """
+        if limit == 0:
+            return
+
         current_record = 1
         current_page = 1
 
