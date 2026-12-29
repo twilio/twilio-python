@@ -44,6 +44,19 @@ class TestResponse(TwilioTest):
 
 
 class TestSay(TwilioTest):
+    def test_append_text_around_break(self):
+        r = VoiceResponse()
+        say = r.say("Order ")
+        say.append("number ")
+        say.append("123")
+        say.break_(time="1s")
+        say.append("is ")
+        say.append("ready")
+
+        assert r.to_xml(xml_declaration=False) == (
+            '<Response><Say>Order number 123<break time="1s" />is ready</Say></Response>'
+        )
+
     def test_empty_say(self):
         """should be a say with no text"""
         r = VoiceResponse()
