@@ -73,9 +73,9 @@ class TwiML(object):
 
     def append(self, verb):
         """
-        Add a TwiML doc
+        Append a TwiML document or text, preserving the order of mixed content.
 
-        :param verb: TwiML Document
+        :param verb: TwiML document or string
 
         :returns: self
         """
@@ -120,9 +120,9 @@ class TwiML(object):
         for verb in self.verbs:
             if isinstance(verb, str):
                 if last_child is not None:
-                    last_child.tail = verb
+                    last_child.tail = (last_child.tail or "") + verb
                 else:
-                    el.text = verb
+                    el.text = (el.text or "") + verb
             else:
                 last_child = verb.xml()
                 el.append(last_child)
