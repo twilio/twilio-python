@@ -172,6 +172,35 @@ class TestHttpClientRequest(unittest.TestCase):
                 "testing-unicode: Ω≈ç√, 💩", self.client._test_only_last_response.text
             )
 
+    def test_request_with_json_content_type_variants(self):
+        self.request_mock.url = "https://api.twilio.com/"
+        for headers in (
+            {"content-type": "application/json"},
+            {"Content-Type": "application/json; charset=utf-8"},
+            {"cOnTeNt-TyPe": "application/scim+json; charset=utf-8"},
+        ):
+            with self.subTest(headers=headers):
+                data = {"json-key": "json-value"}
+                self.client.request(
+                    "POST", "https://api.twilio.com", data=data, headers=headers
+                )
+                prepared = self.session_mock.prepare_request.call_args[0][0]
+                self.assertEqual(data, prepared.json)
+                self.assertFalse(prepared.data)
+
+    def test_request_with_non_json_content_type_uses_data(self):
+        self.request_mock.url = "https://api.twilio.com/"
+        data = {"data-key": "data-value"}
+        self.client.request(
+            "POST",
+            "https://api.twilio.com",
+            data=data,
+            headers={"Content-Type": "text/plain; charset=utf-8"},
+        )
+        prepared = self.session_mock.prepare_request.call_args[0][0]
+        self.assertEqual(data, prepared.data)
+        self.assertIsNone(prepared.json)
+
     def test_last_response_empty_on_error(self):
         self.session_mock.send.side_effect = Exception("voltron")
 
