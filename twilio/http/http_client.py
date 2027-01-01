@@ -86,9 +86,18 @@ class TwilioHttpClient(HttpClient):
             "auth": auth,
             "hooks": self.request_hooks,
         }
-        if headers and headers.get("Content-Type") == "application/json":
-            kwargs["json"] = data
-        elif headers and headers.get("Content-Type") == "application/scim+json":
+        content_type = next(
+            (
+                value
+                for key, value in (headers or {}).items()
+                if key.lower() == "content-type"
+            ),
+            "",
+        )
+        if content_type.split(";", 1)[0].strip().lower() in (
+            "application/json",
+            "application/scim+json",
+        ):
             kwargs["json"] = data
         else:
             kwargs["data"] = data
